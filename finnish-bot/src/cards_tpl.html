@@ -40,7 +40,7 @@ h1{font:700 1.5rem/1.1 var(--f-head);margin:0;letter-spacing:-.01em}
 .big.ar{font:600 clamp(1.8rem,7.5vw,2.5rem)/1.5 var(--f-ar)}
 .sub{font:400 1rem/1.5 var(--f-body);color:var(--muted);overflow-wrap:anywhere}
 .sub.ar{font:400 1.15rem/1.7 var(--f-ar)}
-.ex{font:500 .95rem/1.5 var(--f-body);color:var(--ink);border-top:1px dashed var(--line);padding-top:12px;max-width:100%;overflow-wrap:anywhere}
+.ex{white-space:pre-line;text-align:start;font:500 .95rem/1.6 var(--f-body);color:var(--ink);border-top:1px dashed var(--line);padding-top:12px;max-width:100%;overflow-wrap:anywhere}
 .mn{font:400 1rem/1.6 var(--f-ar);color:var(--accent)}
 .hint{font:500 .8rem var(--f-body);color:var(--muted)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -131,7 +131,7 @@ function render(){
   } else {
     const a=document.createElement('div'); a.className='sub'+(st.dir==='fi'?' ar':''); a.dir='auto'; a.textContent=back; card.appendChild(a);
     const en=document.createElement('div'); en.className='sub'; en.textContent=c.en; card.appendChild(en);
-    if (c.ex){ const e=document.createElement('div'); e.className='ex'; e.textContent=c.ex; card.appendChild(e); }
+    if (c.ex){ const e=document.createElement('div'); e.className='ex'; e.textContent=c.ex; e.dir='auto'; card.appendChild(e); }
     if (c.mn){ const m=document.createElement('div'); m.className='mn'; m.textContent='💡 '+c.mn; card.appendChild(m); }
   }
   const flip=()=>{ flipped=!flipped; render(); if (flipped && st.dir==='ar') say(c.fi); };

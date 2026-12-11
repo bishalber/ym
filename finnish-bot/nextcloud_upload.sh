@@ -20,6 +20,12 @@ if "words" in seed:
     live.setdefault("words", {})
     new = {k: v for k, v in seed["words"].items() if k not in live["words"]}
     live["words"].update(new); print("merged", len(new), "new words into", sys.argv[3])
+    upd = 0
+    for k, v in seed["words"].items():
+        lw = live["words"].get(k)
+        if lw and v.get("example") and "\n" in v["example"] and lw.get("example") != v["example"]:
+            lw["example"] = v["example"]; upd += 1   # 2-line examples (forms + sentence); Leitner progress untouched
+    print("refreshed examples:", upd)
 else:
     live.setdefault("notes", [])
     have = {n.get("text") for n in live["notes"]}

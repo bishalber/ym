@@ -3,7 +3,7 @@
 "fi": "yksi",
 "ar": "واحد",
 "en": "one",
-"ex": "",
+"ex": "yksi – yhden – yhtä\nKello on yksi. = الساعة واحدة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -11,7 +11,7 @@
 "fi": "kaksi",
 "ar": "اتنين",
 "en": "two",
-"ex": "",
+"ex": "kaksi – kahden – kahta\nKello on kaksi. = الساعة اتنين.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -19,7 +19,7 @@
 "fi": "kolme",
 "ar": "تلاتة",
 "en": "three",
-"ex": "",
+"ex": "kolme – kolmen – kolmea\nKello on kolme. = الساعة تلاتة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -27,7 +27,7 @@
 "fi": "neljä",
 "ar": "أربعة",
 "en": "four",
-"ex": "",
+"ex": "neljä – neljän – neljää\nKello on neljä. = الساعة أربعة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -35,7 +35,7 @@
 "fi": "viisi",
 "ar": "خمسة",
 "en": "five",
-"ex": "",
+"ex": "viisi – viiden – viittä\nKello on viisi. = الساعة خمسة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -43,7 +43,7 @@
 "fi": "kuusi",
 "ar": "ستة",
 "en": "six",
-"ex": "",
+"ex": "kuusi – kuuden – kuutta\nLaiva lähtee kello kuusi. = السفينة بتتحرك الساعة ستة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -51,7 +51,7 @@
 "fi": "seitsemän",
 "ar": "سبعة",
 "en": "seven",
-"ex": "",
+"ex": "seitsemän – seitsemän – seitsemää\nKello on seitsemän. = الساعة سبعة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -59,7 +59,7 @@
 "fi": "kahdeksan",
 "ar": "تمانية",
 "en": "eight",
-"ex": "",
+"ex": "kahdeksan – kahdeksan – kahdeksaa\nKello on kahdeksan. = الساعة تمانية.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -67,7 +67,7 @@
 "fi": "yhdeksän",
 "ar": "تسعة",
 "en": "nine",
-"ex": "",
+"ex": "yhdeksän – yhdeksän – yhdeksää\nKello on yhdeksän. = الساعة تسعة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -75,7 +75,7 @@
 "fi": "kymmenen",
 "ar": "عشرة",
 "en": "ten",
-"ex": "",
+"ex": "kymmenen – kymmenen – kymmentä\nKello on kymmenen. = الساعة عشرة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -83,7 +83,7 @@
 "fi": "yksitoista",
 "ar": "احداشر",
 "en": "eleven",
-"ex": "",
+"ex": "yksitoista = yksi + toista; P: yhtätoista\nKello on yksitoista. = الساعة احداشر.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -91,7 +91,7 @@
 "fi": "kaksitoista",
 "ar": "اتناشر",
 "en": "twelve",
-"ex": "",
+"ex": "kaksitoista = kaksi + toista; P: kahtatoista\nKello on kaksitoista. = الساعة اتناشر.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -99,7 +99,7 @@
 "fi": "kello",
 "ar": "الساعة",
 "en": "clock, o'clock",
-"ex": "Kello on kolme.",
+"ex": "kello – kellon – kelloa\nKello on kolme. = الساعة تلاتة.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -107,7 +107,7 @@
 "fi": "yli",
 "ar": "بعد (الساعة)",
 "en": "past (minutes after the hour)",
-"ex": "Kello on viisi yli kolme.",
+"ex": "yli = بعد (الساعة) · عكسها: vaille\nKello on viisi yli kolme. = الساعة 3:05.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -115,7 +115,7 @@
 "fi": "vaille",
 "ar": "قبل / ناقص",
 "en": "to (minutes before the hour)",
-"ex": "Kello on viittä vaille neljä.",
+"ex": "vaille + partitive (viittä, kymmentä) · عكسها: yli\nKello on viittä vaille neljä. = الساعة 3:55.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -123,7 +123,7 @@
 "fi": "puoli",
 "ar": "نص",
 "en": "half",
-"ex": "Kello on puoli neljä.",
+"ex": "puoli + الساعة الجاية (puoli neljä = 3:30)\nKello on puoli neljä. = الساعة 3:30.",
 "mn": "",
 "deck": "الساعة"
 },
@@ -131,7 +131,7 @@
 "fi": "lähteä matkalle",
 "ar": "يبدأ رحلة",
 "en": "to set off on a trip",
-"ex": "Laiva lähtee Tallinnaan.",
+"ex": "حاضر: lähden · ماضي: lähdin · مستقبل: lähden huomenna\nLähdemme matkalle perjantaina. = هنبدأ الرحلة يوم الجمعة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -139,7 +139,7 @@
 "fi": "olla matkalla",
 "ar": "في رحلة / في الطريق",
 "en": "to be on a trip",
-"ex": "",
+"ex": "حاضر: olen matkalla · ماضي: olin matkalla · مستقبل: olen matkalla ensi viikolla\nPedro on matkalla Tallinnaan. = Pedro في الطريق لتالين.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -147,7 +147,7 @@
 "fi": "saapua",
 "ar": "يوصل (إلى)",
 "en": "to arrive (+ MIHIN)",
-"ex": "Laiva saapuu Tallinnaan.",
+"ex": "حاضر: saavun · ماضي: saavuin · مستقبل: saavun huomenna\nLaiva saapuu Tallinnaan kello yhdeksän. = السفينة توصل تالين الساعة 9.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -155,7 +155,7 @@
 "fi": "olla perillä",
 "ar": "وصل / في الوجهة",
 "en": "to have arrived",
-"ex": "",
+"ex": "حاضر: olen perillä · ماضي: olin perillä · مستقبل: olen perillä illalla\nOlemme perillä kello yhdeksän. = هنكون وصلنا الساعة 9.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -163,7 +163,7 @@
 "fi": "päästä",
 "ar": "يقدر يوصل / يوصل لـ",
 "en": "to get to (+ MIHIN)",
-"ex": "Miten he pääsevät satamasta asunnolle?",
+"ex": "حاضر: pääsen · ماضي: pääsin · مستقبل: pääsen huomenna\nMiten pääsen asemalle? = إزاي أوصل المحطة؟",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -171,7 +171,7 @@
 "fi": "matkalippu",
 "ar": "تذكرة سفر",
 "en": "travel ticket",
-"ex": "",
+"ex": "matka (رحلة) + lippu (تذكرة) · matkalippu – matkalipun – matkalippua\nOstin matkalipun Helsinkiin. = اشتريت تذكرة سفر لهلسنكي.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -179,7 +179,7 @@
 "fi": "meno-paluu",
 "ar": "ذهاب وعودة",
 "en": "return trip",
-"ex": "",
+"ex": "meno (ذهاب) + paluu (عودة)\nHaluan meno-paluulipun. = عايز تذكرة ذهاب وعودة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -187,7 +187,7 @@
 "fi": "vaihto",
 "ar": "تغيير المواصلة",
 "en": "change / transfer",
-"ex": "",
+"ex": "vaihto – vaihdon – vaihtoa · الفعل: vaihtaa = يغيّر\nJunassa on yksi vaihto. = في القطر تغيير واحد.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -195,7 +195,7 @@
 "fi": "paikkavaraus",
 "ar": "حجز مقعد",
 "en": "seat reservation",
-"ex": "",
+"ex": "paikka (مكان) + varaus (حجز)\nTein paikkavarauksen junaan. = عملت حجز مقعد في القطر.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -203,7 +203,7 @@
 "fi": "varata",
 "ar": "يحجز",
 "en": "to book",
-"ex": "Pedro varaa laivaliput.",
+"ex": "حاضر: varaan · ماضي: varasin · مستقبل: varaan huomenna\nPedro varaa laivaliput. = Pedro بيحجز تذاكر السفينة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -211,7 +211,7 @@
 "fi": "perua varaus",
 "ar": "يلغي الحجز",
 "en": "to cancel a booking",
-"ex": "",
+"ex": "حاضر: perun · ماضي: peruin · مستقبل: perun huomenna\nHaluan perua varauksen. = عايز ألغي الحجز.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -219,7 +219,7 @@
 "fi": "peruttu",
 "ar": "ملغي",
 "en": "cancelled",
-"ex": "",
+"ex": "peruttu = اسم مفعول من perua (يلغي)\nLento on peruttu. = الرحلة اتلغت.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -227,7 +227,7 @@
 "fi": "passi",
 "ar": "جواز سفر",
 "en": "passport",
-"ex": "",
+"ex": "passi – passin – passia\nMuista ottaa passi mukaan! = افتكر تاخد الجواز معاك!",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -235,7 +235,7 @@
 "fi": "viisumi",
 "ar": "فيزا",
 "en": "visa",
-"ex": "",
+"ex": "viisumi – viisumin – viisumia\nTarvitsen viisumin Intiaan. = محتاج فيزا للهند.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -243,7 +243,7 @@
 "fi": "matkavakuutus",
 "ar": "تأمين سفر",
 "en": "travel insurance",
-"ex": "",
+"ex": "matka (رحلة) + vakuutus (تأمين)\nOnko sinulla matkavakuutus? = عندك تأمين سفر؟",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -251,7 +251,7 @@
 "fi": "tulli",
 "ar": "جمارك",
 "en": "customs",
-"ex": "",
+"ex": "tulli – tullin – tullia\nTullissa tarkastetaan laukut. = في الجمارك بيفتشوا الشنط.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -259,7 +259,7 @@
 "fi": "matkailu",
 "ar": "سياحة",
 "en": "tourism",
-"ex": "",
+"ex": "matkailu – matkailun – matkailua · الفعل: matkailla\nMatkailu on hauskaa. = السياحة ممتعة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -267,7 +267,7 @@
 "fi": "turisti",
 "ar": "سائح",
 "en": "tourist",
-"ex": "",
+"ex": "turisti – turistin – turistia · جمع: turistit\nTuristit katsovat nähtävyyksiä. = السياح بيتفرجوا على المعالم.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -275,7 +275,7 @@
 "fi": "opas",
 "ar": "مرشد سياحي",
 "en": "guide",
-"ex": "",
+"ex": "opas – oppaan – opasta · جمع: oppaat\nOpas kertoo kaupungin historiasta. = المرشد بيحكي عن تاريخ المدينة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -283,7 +283,7 @@
 "fi": "nähtävyys",
 "ar": "معلم سياحي",
 "en": "sight, attraction",
-"ex": "",
+"ex": "nähtävyys – nähtävyyden – nähtävyyttä · من nähdä (يشوف)\nHelsingin nähtävyydet ovat kauniita. = معالم هلسنكي حلوة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -291,7 +291,7 @@
 "fi": "kiertoajelu",
 "ar": "جولة سياحية",
 "en": "sightseeing tour",
-"ex": "",
+"ex": "kierto (دوران) + ajelu (جولة بالعربية)\nTeimme kiertoajelun bussilla. = عملنا جولة بالأتوبيس.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -299,7 +299,7 @@
 "fi": "retki",
 "ar": "رحلة قصيرة",
 "en": "excursion",
-"ex": "",
+"ex": "retki – retken – retkeä\nLähdemme retkelle huomenna. = هنروح رحلة قصيرة بكرة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -307,7 +307,7 @@
 "fi": "raide",
 "ar": "مسار / خط القطار",
 "en": "track",
-"ex": "",
+"ex": "raide – raiteen – raidetta\nJuna lähtee raiteelta kolme. = القطر بيتحرك من خط 3.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -315,7 +315,7 @@
 "fi": "laituri",
 "ar": "رصيف القطار",
 "en": "platform",
-"ex": "",
+"ex": "laituri – laiturin – laituria\nJuna lähtee laiturilta kaksi. = القطر بيتحرك من رصيف 2.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -323,7 +323,7 @@
 "fi": "vaunu",
 "ar": "عربة قطار",
 "en": "carriage",
-"ex": "",
+"ex": "vaunu – vaunun – vaunua\nPaikkani on vaunussa viisi. = مقعدي في العربة 5.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -331,7 +331,7 @@
 "fi": "hytti",
 "ar": "كابينة",
 "en": "cabin",
-"ex": "",
+"ex": "hytti – hytin – hyttiä\nMeillä on hytti laivassa. = عندنا كابينة في السفينة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -339,7 +339,7 @@
 "fi": "makuuhytti",
 "ar": "كابينة نوم",
 "en": "sleeper cabin",
-"ex": "",
+"ex": "makuu (نوم) + hytti (كابينة)\nVarasin makuuhytin yöjunaan. = حجزت كابينة نوم في قطر الليل.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -347,7 +347,7 @@
 "fi": "pääteasema",
 "ar": "المحطة الأخيرة",
 "en": "terminus",
-"ex": "",
+"ex": "pää (نهاية) + asema (محطة)\nJuna pysähtyy pääteasemalla. = القطر بيقف في المحطة الأخيرة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -355,7 +355,7 @@
 "fi": "lento",
 "ar": "رحلة طيران",
 "en": "flight",
-"ex": "",
+"ex": "lento – lennon – lentoa · الفعل: lentää = يطير\nLento Madridiin lähtee torstaina. = رحلة مدريد بتتحرك الخميس.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -363,7 +363,7 @@
 "fi": "lentolippu",
 "ar": "تذكرة طيران",
 "en": "flight ticket",
-"ex": "",
+"ex": "lento (رحلة طيران) + lippu (تذكرة)\nOstin lentolipun Madridiin. = اشتريت تذكرة طيران لمدريد.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -371,7 +371,7 @@
 "fi": "käsimatkatavara",
 "ar": "شنطة اليد",
 "en": "hand luggage",
-"ex": "",
+"ex": "käsi (إيد) + matkatavara (شنطة سفر)\nKäsimatkatavarat voivat painaa enintään 8 kg. = شنط اليد بحد أقصى 8 كجم.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -379,7 +379,7 @@
 "fi": "turvatarkastus",
 "ar": "تفتيش أمني",
 "en": "security check",
-"ex": "",
+"ex": "turva (أمان) + tarkastus (فحص)\nLentokentällä on turvatarkastus. = في المطار فيه تفتيش أمني.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -387,7 +387,7 @@
 "fi": "lähtöportti",
 "ar": "بوابة المغادرة",
 "en": "departure gate",
-"ex": "",
+"ex": "lähtö (مغادرة) + portti (بوابة)\nLähtöportti on numero kaksitoista. = بوابة المغادرة رقم 12.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -395,7 +395,7 @@
 "fi": "laskeutua",
 "ar": "يهبط",
 "en": "to land",
-"ex": "",
+"ex": "حاضر: laskeudun · ماضي: laskeuduin · مستقبل: laskeudun huomenna\nKone laskeutuu Helsinkiin kello kymmenen. = الطيارة بتهبط هلسنكي الساعة 10.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -403,7 +403,7 @@
 "fi": "terminaali",
 "ar": "صالة / محطة",
 "en": "terminal",
-"ex": "",
+"ex": "terminaali – terminaalin – terminaalia\nTerminaali on lähellä. = الصالة قريبة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -411,7 +411,7 @@
 "fi": "kansi",
 "ar": "سطح السفينة",
 "en": "deck",
-"ex": "",
+"ex": "kansi – kannen – kantta\nMenemme kannelle katsomaan merta. = هنطلع سطح السفينة نتفرج على البحر.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -419,7 +419,7 @@
 "fi": "kauas",
 "ar": "لـ مكان بعيد",
 "en": "(to) far",
-"ex": "",
+"ex": "Mihin? kauas ← Missä? kaukana ← Mistä? kaukaa\nHän muutti kauas. = انتقل لمكان بعيد.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -427,7 +427,7 @@
 "fi": "kaukana",
 "ar": "بعيد",
 "en": "far away",
-"ex": "",
+"ex": "Missä? kaukana (Mihin? kauas · Mistä? kaukaa)\nKoti ei ole kaukana. = البيت مش بعيد.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -435,7 +435,7 @@
 "fi": "kaukaa",
 "ar": "من بعيد",
 "en": "from far",
-"ex": "",
+"ex": "Mistä? kaukaa (Mihin? kauas · Missä? kaukana)\nHe tulivat kaukaa. = جم من بعيد.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -443,7 +443,7 @@
 "fi": "lähelle",
 "ar": "لـ مكان قريب",
 "en": "(to) near",
-"ex": "",
+"ex": "Mihin? lähelle ← Missä? lähellä ← Mistä? läheltä\nMuutimme lähelle keskustaa. = انتقلنا قريب من الوسط.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -451,7 +451,7 @@
 "fi": "lähellä",
 "ar": "قريب",
 "en": "nearby",
-"ex": "",
+"ex": "Missä? lähellä (Mihin? lähelle · Mistä? läheltä)\nAsun lähellä asemaa. = ساكن قريب من المحطة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -459,7 +459,7 @@
 "fi": "läheltä",
 "ar": "من قريب",
 "en": "from nearby",
-"ex": "",
+"ex": "Mistä? läheltä (Mihin? lähelle · Missä? lähellä)\nHän tulee läheltä. = جاي من قريب.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -467,7 +467,7 @@
 "fi": "majoitus",
 "ar": "سكن / إقامة",
 "en": "accommodation",
-"ex": "",
+"ex": "majoitus – majoituksen – majoitusta · الفعل: majoittua\nMajoitus Tallinnassa on ystävän asunnossa. = السكن في تالين في شقة صاحب.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -475,7 +475,7 @@
 "fi": "vuokrata",
 "ar": "يأجّر",
 "en": "to rent",
-"ex": "Voit vuokrata auton.",
+"ex": "حاضر: vuokraan · ماضي: vuokrasin · مستقبل: vuokraan huomenna\nVoit vuokrata auton. = تقدر تأجّر عربية.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -483,7 +483,7 @@
 "fi": "ratikka",
 "ar": "ترام",
 "en": "tram",
-"ex": "",
+"ex": "ratikka – ratikan – ratikkaa · ratikalla = بالترام\nMenemme ratikalla satamasta. = هنروح بالترام من الميناء.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -491,7 +491,7 @@
 "fi": "aikataulu",
 "ar": "جدول مواعيد",
 "en": "timetable",
-"ex": "",
+"ex": "aika (وقت) + taulu (جدول)\nKatso junan aikataulu. = بص على جدول القطر.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -499,7 +499,7 @@
 "fi": "ehtiä",
 "ar": "يلحق",
 "en": "to make it in time",
-"ex": "",
+"ex": "حاضر: ehdin · ماضي: ehdin (نفس الشكل) · مستقبل: ehdin huomenna\nEhdimmekö laivaan? = هنلحق السفينة؟",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -507,7 +507,7 @@
 "fi": "satama",
 "ar": "ميناء",
 "en": "harbour",
-"ex": "",
+"ex": "satama – sataman – satamaa · satamasta = من الميناء\nLaiva on satamassa. = السفينة في الميناء.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -515,7 +515,7 @@
 "fi": "avaimet",
 "ar": "مفاتيح",
 "en": "keys",
-"ex": "",
+"ex": "مفرد: avain – avaimen – avainta · avaimet = جمع\nMissä avaimet ovat? = فين المفاتيح؟",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -523,7 +523,7 @@
 "fi": "tarvita",
 "ar": "يحتاج",
 "en": "to need",
-"ex": "",
+"ex": "حاضر: tarvitsen · ماضي: tarvitsin · مستقبل: tarvitsen huomenna\nTarvitsemme avaimet asuntoon. = محتاجين مفاتيح الشقة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -531,7 +531,7 @@
 "fi": "yöpyä",
 "ar": "يبات",
 "en": "to stay overnight",
-"ex": "Missä he aikovat yöpyä Tallinnassa?",
+"ex": "حاضر: yövyn · ماضي: yövyin · مستقبل: yövyn huomenna · من yö (ليل)\nYövymme ystävän luona. = هنبات عند صاحب.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -539,7 +539,7 @@
 "fi": "aikoa",
 "ar": "ينوي",
 "en": "to intend",
-"ex": "",
+"ex": "حاضر: aion · ماضي: aioin · مستقبل: aion + مصدر\nAion matkustaa Tallinnaan. = ناوي أسافر تالين.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -547,7 +547,7 @@
 "fi": "työkaveri",
 "ar": "زميل شغل",
 "en": "colleague",
-"ex": "",
+"ex": "työ (شغل) + kaveri (صاحب)\nTyökaveri voi auttaa Alexia. = زميل الشغل ممكن يساعد Alex.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -555,7 +555,7 @@
 "fi": "mihin aikaan",
 "ar": "الساعة كام",
 "en": "at what time",
-"ex": "Mihin aikaan laiva lähtee?",
+"ex": "Mihin aikaan? → kello + رقم\nMihin aikaan laiva lähtee? – Kello kuusi. = الساعة كام؟ – ستة.",
 "mn": "",
 "deck": "K1 سفر"
 },
@@ -563,7 +563,7 @@
 "fi": "kallis",
 "ar": "غالي",
 "en": "expensive",
-"ex": "Pedro kävi lounaalla kalliissa ravintolassa. (kallis - kallista - kallii-)",
+"ex": "N kallis · P kallista · V kallii-\nPedro kävi kalliissa ravintolassa. = Pedro راح مطعم غالي.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -571,7 +571,7 @@
 "fi": "puhelin",
 "ar": "تليفون",
 "en": "phone",
-"ex": "Odota hetki, olen puhelimessa! (puhelin - puhelinta - puhelime-)",
+"ex": "N puhelin · P puhelinta · V puhelime-\nOlen puhelimessa. = أنا على التليفون.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -579,7 +579,7 @@
 "fi": "kokous",
 "ar": "اجتماع",
 "en": "meeting",
-"ex": "(kokous - kokousta - kokoukse-)",
+"ex": "N kokous · P kokousta · V kokoukse-\nKokous alkaa kello kymmenen. = الاجتماع بيبدأ الساعة 10.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -587,7 +587,7 @@
 "fi": "hotelli",
 "ar": "فندق",
 "en": "hotel",
-"ex": "(hotelli - hotellia - hotelli-)",
+"ex": "N hotelli · P hotellia · V hotelli-\nHotellissa on hyvä aamiainen. = الفندق فيه فطار كويس.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -595,7 +595,7 @@
 "fi": "järvi",
 "ar": "بحيرة",
 "en": "lake",
-"ex": "(järvi - järveä - järve-)",
+"ex": "N järvi · P järveä · V järve-\nJärvi on kaunis. = البحيرة حلوة.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -603,7 +603,7 @@
 "fi": "uusi",
 "ar": "جديد",
 "en": "new",
-"ex": "(uusi - uutta - uude-)",
+"ex": "N uusi · P uutta · V uude-\nMinulla on uusi puhelin. = عندي تليفون جديد.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -611,7 +611,7 @@
 "fi": "suomalainen",
 "ar": "فنلندي",
 "en": "Finn / Finnish",
-"ex": "(suomalainen - suomalaista - suomalaise-)",
+"ex": "N suomalainen · P suomalaista · V suomalaise-\nHän on suomalainen. = هو فنلندي.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -619,7 +619,7 @@
 "fi": "huone",
 "ar": "غرفة",
 "en": "room",
-"ex": "(huone - huonetta - huonee-)",
+"ex": "N huone · P huonetta · V huonee-\nOlen huoneessa. = أنا في الغرفة.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -627,7 +627,7 @@
 "fi": "tyttö",
 "ar": "بنت",
 "en": "girl",
-"ex": "",
+"ex": "tyttö – tytön – tyttöä (كلمة عادية)\nTyttö menee kouluun. = البنت رايحة المدرسة.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -635,7 +635,7 @@
 "fi": "koulu",
 "ar": "مدرسة",
 "en": "school",
-"ex": "",
+"ex": "koulu – koulun – koulua\nMenen kouluun. = رايح المدرسة.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -643,7 +643,7 @@
 "fi": "ihana",
 "ar": "جميل / رائع",
 "en": "lovely, wonderful",
-"ex": "",
+"ex": "ihana – ihanan – ihanaa\nTämä on ihana päivä! = ده يوم رائع!",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -651,7 +651,7 @@
 "fi": "kuu",
 "ar": "قمر / شهر",
 "en": "moon / month",
-"ex": "",
+"ex": "kuu – kuun – kuuta · kuukausi = شهر\nKuu on taivaalla. = القمر في السماء.",
 "mn": "",
 "deck": "K1 أنواع الكلمات"
 },
@@ -659,7 +659,7 @@
 "fi": "varmasti",
 "ar": "أكيد",
 "en": "surely",
-"ex": "Hannalla oli varmasti kuumetta.",
+"ex": "varma (متأكد) → varmasti (أكيد)\nHannalla oli varmasti kuumetta. = أكيد Hanna كان عندها حرارة.",
 "mn": "",
 "deck": "K2 Pikkusanat"
 },
@@ -667,7 +667,7 @@
 "fi": "lopulta",
 "ar": "في النهاية",
 "en": "finally",
-"ex": "Lopulta hän löysi sen.",
+"ex": "loppu (آخر) → lopulta (في النهاية)\nLopulta hän löysi kuumemittarin. = في النهاية لقى الترمومتر.",
 "mn": "",
 "deck": "K2 Pikkusanat"
 },
@@ -675,7 +675,7 @@
 "fi": "tosiaan",
 "ar": "فعلاً",
 "en": "indeed",
-"ex": "Kurkku on tosiaan turvonnut.",
+"ex": "tosi (حقيقي) → tosiaan (فعلاً)\nKurkku on tosiaan turvonnut. = الزور فعلاً ورمان.",
 "mn": "",
 "deck": "K2 Pikkusanat"
 },
@@ -683,7 +683,7 @@
 "fi": "saman tien",
 "ar": "على طول / فوراً",
 "en": "right away (= heti)",
-"ex": "Voit mennä labraan saman tien.",
+"ex": "sama – saman (نفس) + tie – tien (طريق) = heti\nVoit mennä labraan saman tien. = تقدر تروح المعمل فوراً.",
 "mn": "",
 "deck": "K2 Pikkusanat"
 },
@@ -691,7 +691,7 @@
 "fi": "varten",
 "ar": "علشان / لأجل (+ partitive)",
 "en": "for (P + varten)",
-"ex": "Tässä on lääkärintodistus sairauslomaa varten.",
+"ex": "P + varten (الكلمة قبلها partitive)\nTässä on lääkärintodistus sairauslomaa varten. = دي شهادة طبية للإجازة المرضية.",
 "mn": "",
 "deck": "K2 Pikkusanat"
 },
@@ -699,7 +699,7 @@
 "fi": "vuoksi",
 "ar": "بسبب (+ genitive)",
 "en": "because of (G + vuoksi)",
-"ex": "Olen poissa töistä sairauden vuoksi.",
+"ex": "G + vuoksi (الكلمة قبلها genitive)\nOlen poissa töistä sairauden vuoksi. = غايب عن الشغل بسبب المرض.",
 "mn": "",
 "deck": "K2 Pikkusanat"
 },
@@ -707,7 +707,7 @@
 "fi": "taas",
 "ar": "تاني / مرة تانية",
 "en": "again",
-"ex": "Tuon todistuksen sitten kun olen taas kunnossa.",
+"ex": "taas = مرة تانية (جملة بعدها نفس الفعل)\nOlen taas kunnossa. = بقيت كويس تاني.",
 "mn": "",
 "deck": "K2 Pikkusanat"
 },
@@ -715,7 +715,7 @@
 "fi": "tässä on...",
 "ar": "هنا / اتفضل...",
 "en": "here is...",
-"ex": "",
+"ex": "Tässä on + الحاجة (هنا / اتفضل)\nTässä on passini. = اتفضل جوازي.",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -723,7 +723,7 @@
 "fi": "onks sulla hetki aikaa?",
 "ar": "عندك لحظة؟ (عامية)",
 "en": "do you have a moment? (spoken)",
-"ex": "",
+"ex": "المكتوب: Onko sinulla hetki aikaa?\nAnteeksi, onks sulla hetki aikaa? = معلش، عندك لحظة؟",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -731,7 +731,7 @@
 "fi": "tuota...",
 "ar": "يعني... / امم...",
 "en": "well... (filler, spoken)",
-"ex": "",
+"ex": "tuota = tota (عامية، كلمة وإنت بتفكر)\nTuota... en oikein tiedä. = يعني... مش عارف بالظبط.",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -739,7 +739,7 @@
 "fi": "voi ei",
 "ar": "يا نهار! / أوه لا",
 "en": "oh no",
-"ex": "",
+"ex": "voi ei = أوه لا (تعبير عن الصدمة)\nVoi ei, myöhästyin bussista! = يا نهار، فاتني الأتوبيس!",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -747,7 +747,7 @@
 "fi": "eiku",
 "ar": "لا بل... / لا قصدي",
 "en": "no I mean... (spoken for 'ei vaan')",
-"ex": "",
+"ex": "eiku (عامية) = ei vaan (لا بل)\nMenen maanantaina, eiku tiistaina. = هروح الاتنين، لا قصدي التلات.",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -755,7 +755,7 @@
 "fi": "ai?!",
 "ar": "بجد؟!",
 "en": "oh really?!",
-"ex": "",
+"ex": "Ai?! = بجد؟! (استغراب)\n– Hän on sairas. – Ai?! = – هو تعبان. – بجد؟!",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -763,7 +763,7 @@
 "fi": "no hyvä sitten",
 "ar": "طيب خلاص",
 "en": "alright then",
-"ex": "",
+"ex": "no hyvä sitten = طيب خلاص\nNo hyvä sitten, nähdään huomenna. = طيب خلاص، نتقابل بكرة.",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -771,7 +771,7 @@
 "fi": "ei mitään kiirettä",
 "ar": "مفيش استعجال",
 "en": "no rush",
-"ex": "",
+"ex": "ei + mitään + kiirettä (partitive بعد النفي)\nEi mitään kiirettä, voit tulla myöhemmin. = مفيش استعجال، تقدر تيجي بعدين.",
 "mn": "",
 "deck": "K2 عبارات"
 },
@@ -779,7 +779,7 @@
 "fi": "kasvot",
 "ar": "وش",
 "en": "face",
-"ex": "",
+"ex": "دايماً جمع: kasvot – kasvojen\nPesen kasvoni. = بغسل وشي.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -787,7 +787,7 @@
 "fi": "naama",
 "ar": "وش (عامية)",
 "en": "face (spoken)",
-"ex": "",
+"ex": "naama – naaman – naamaa (عامية، النقطة الحمرا)\nPese naamasi! = اغسل وشك!",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -795,7 +795,7 @@
 "fi": "hiukset",
 "ar": "شعر",
 "en": "hair",
-"ex": "",
+"ex": "جمع: hiukset – hiusten · مفرد: hius = شعرة\nHänellä on pitkät hiukset. = عندها شعر طويل.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -803,7 +803,7 @@
 "fi": "tukka",
 "ar": "شعر",
 "en": "hair",
-"ex": "",
+"ex": "tukka – tukan – tukkaa\nHänellä on musta tukka. = عنده شعر أسود.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -811,7 +811,7 @@
 "fi": "otsa",
 "ar": "جبهة",
 "en": "forehead",
-"ex": "",
+"ex": "otsa – otsan – otsaa\nOtsa oli tulikuuma. = الجبهة كانت سخنة نار.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -819,7 +819,7 @@
 "fi": "korva",
 "ar": "ودن",
 "en": "ear",
-"ex": "",
+"ex": "korva – korvan – korvaa · جمع: korvat\nKorvaani sattuu. = ودني بتوجعني.",
 "mn": "كورفا ودن",
 "deck": "K2 جسم"
 },
@@ -827,7 +827,7 @@
 "fi": "silmä",
 "ar": "عين",
 "en": "eye",
-"ex": "",
+"ex": "silmä – silmän – silmää · جمع: silmät\nSilmät ovat siniset. = العيون زرقا.",
 "mn": "سلمى عينيها حلوة",
 "deck": "K2 جسم"
 },
@@ -835,7 +835,7 @@
 "fi": "poski",
 "ar": "خد",
 "en": "cheek",
-"ex": "",
+"ex": "poski – posken – poskea · جمع: posket\nVauvalla on punaiset posket. = البيبي خدوده حمرا.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -843,7 +843,7 @@
 "fi": "nenä",
 "ar": "مناخير",
 "en": "nose",
-"ex": "",
+"ex": "nenä – nenän – nenää · جمع: nenät\nNenä on tukossa. = مناخيري مسدودة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -851,7 +851,7 @@
 "fi": "suu",
 "ar": "بق",
 "en": "mouth",
-"ex": "",
+"ex": "suu – suun – suuta\nAvaa suusi! = افتح بقك!",
 "mn": "سوو، افتح بقك واد مد الصوت",
 "deck": "K2 جسم"
 },
@@ -859,7 +859,7 @@
 "fi": "huuli",
 "ar": "شفة",
 "en": "lip (pl. huulet)",
-"ex": "",
+"ex": "huuli – huulen – huulta · جمع: huulet\nHuulet ovat kuivat. = الشفايف ناشفة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -867,7 +867,7 @@
 "fi": "hammas",
 "ar": "سنة",
 "en": "tooth (pl. hampaat)",
-"ex": "",
+"ex": "hammas – hampaan – hammasta · جمع: hampaat\nPese hampaat kahdesti päivässä. = اغسل سنانك مرتين في اليوم.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -875,7 +875,7 @@
 "fi": "leuka",
 "ar": "دقن",
 "en": "chin",
-"ex": "",
+"ex": "leuka – leuan – leukaa\nLeuka on kipeä. = دقني بتوجع.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -883,7 +883,7 @@
 "fi": "kieli",
 "ar": "لسان / لغة",
 "en": "tongue / language",
-"ex": "",
+"ex": "N kieli · P kieltä · V kiele-\nOpiskelen suomen kieltä. = بذاكر اللغة الفنلندية.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -891,7 +891,7 @@
 "fi": "kaula",
 "ar": "رقبة",
 "en": "neck",
-"ex": "",
+"ex": "kaula – kaulan – kaulaa (رقبة من برة، kurkku = الزور)\nKaula on jäykkä. = رقبتي متيبسة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -899,7 +899,7 @@
 "fi": "pää",
 "ar": "راس",
 "en": "head",
-"ex": "",
+"ex": "pää – pään – päätä · جمع: päät\nPää on kipeä. = راسي بتوجعني.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -907,7 +907,7 @@
 "fi": "hartia",
 "ar": "كتف",
 "en": "shoulder (pl. hartiat)",
-"ex": "",
+"ex": "hartia – hartian – hartiaa · جمع: hartiat\nHartiat ovat jumissa. = الكتاف مشدودة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -915,7 +915,7 @@
 "fi": "niska",
 "ar": "مؤخرة الرقبة",
 "en": "nape",
-"ex": "",
+"ex": "niska – niskan – niskaa\nNiska on kipeä. = مؤخرة رقبتي بتوجع.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -923,7 +923,7 @@
 "fi": "ranne",
 "ar": "رسغ",
 "en": "wrist",
-"ex": "",
+"ex": "ranne – ranteen – rannetta\nKelloni on ranteessa. = ساعتي في إيدي.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -931,7 +931,7 @@
 "fi": "käsivarsi",
 "ar": "دراع",
 "en": "arm",
-"ex": "",
+"ex": "käsi (إيد) + varsi · käsivarsi – käsivarren – käsivartta\nKäsivarsi on kipeä. = دراعي بيوجعني.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -939,7 +939,7 @@
 "fi": "käsi",
 "ar": "إيد",
 "en": "hand",
-"ex": "",
+"ex": "käsi – käden – kättä · جمع: kädet\nPese kädet! = اغسل إيديك!",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -947,7 +947,7 @@
 "fi": "sormi",
 "ar": "صباع",
 "en": "finger (pl. sormet)",
-"ex": "",
+"ex": "sormi – sormen – sormea · جمع: sormet\nMinulla on kymmenen sormea. = عندي 10 صوابع.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -955,7 +955,7 @@
 "fi": "kyynärpää",
 "ar": "كوع",
 "en": "elbow",
-"ex": "",
+"ex": "kyynär (ذراع) + pää (راس)\nKyynärpää on kipeä. = كوعي بيوجع.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -963,7 +963,7 @@
 "fi": "rinta",
 "ar": "صدر",
 "en": "chest",
-"ex": "",
+"ex": "rinta – rinnan – rintaa · جمع: rinnat\nRinta on kipeä. = صدري بيوجع.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -971,7 +971,7 @@
 "fi": "selkä",
 "ar": "ضهر",
 "en": "back",
-"ex": "",
+"ex": "selkä – selän – selkää\nSelkä on kipeä. = ضهري بيوجعني.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -979,7 +979,7 @@
 "fi": "vatsa",
 "ar": "بطن",
 "en": "stomach",
-"ex": "",
+"ex": "vatsa – vatsan – vatsaa\nVatsa on kipeä. = بطني بتوجعني.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -987,7 +987,7 @@
 "fi": "maha",
 "ar": "بطن / معدة",
 "en": "tummy",
-"ex": "",
+"ex": "maha – mahan – mahaa (عامية أكتر من vatsa)\nMaha on täynnä. = بطني مليانة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -995,7 +995,7 @@
 "fi": "takapuoli",
 "ar": "مؤخرة",
 "en": "bottom",
-"ex": "",
+"ex": "taka (ورا) + puoli (ناحية)\nKaaduin ja takapuoli on kipeä. = وقعت ومؤخرتي بتوجع.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1003,7 +1003,7 @@
 "fi": "polvi",
 "ar": "ركبة",
 "en": "knee",
-"ex": "",
+"ex": "polvi – polven – polvea · جمع: polvet\nPolvi on turvonnut. = ركبتي ورمانة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1011,7 +1011,7 @@
 "fi": "jalka",
 "ar": "رجل",
 "en": "leg / foot (pl. jalat)",
-"ex": "",
+"ex": "jalka – jalan – jalkaa · جمع: jalat\nJalat ovat väsyneet. = رجليا تعبانة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1019,7 +1019,7 @@
 "fi": "nilkka",
 "ar": "كاحل",
 "en": "ankle",
-"ex": "",
+"ex": "nilkka – nilkan – nilkkaa\nNilkka on turvonnut. = الكاحل ورم.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1027,7 +1027,7 @@
 "fi": "varvas",
 "ar": "صباع الرجل",
 "en": "toe (pl. varpaat)",
-"ex": "",
+"ex": "varvas – varpaan – varvasta · جمع: varpaat\nVarpaat ovat kylmät. = صوابع رجلي ساقعة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1035,7 +1035,7 @@
 "fi": "iho",
 "ar": "جلد",
 "en": "skin",
-"ex": "",
+"ex": "iho – ihon – ihoa · ihottuma = طفح جلدي\nIho on kuiva. = الجلد ناشف.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1043,7 +1043,7 @@
 "fi": "luu",
 "ar": "عضم",
 "en": "bone",
-"ex": "",
+"ex": "luu – luun – luuta\nLuu on murtunut. = العضم مكسور.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1051,7 +1051,7 @@
 "fi": "lihas",
 "ar": "عضلة",
 "en": "muscle",
-"ex": "",
+"ex": "lihas – lihaksen – lihasta · V lihakse-\nLihakset ovat kipeät. = العضلات بتوجع.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1059,7 +1059,7 @@
 "fi": "sydän",
 "ar": "قلب",
 "en": "heart",
-"ex": "",
+"ex": "sydän – sydämen – sydäntä · جمع: sydämet\nSydän lyö nopeasti. = القلب بيدق بسرعة.",
 "mn": "سودان في قلب أفريقيا ❤️",
 "deck": "K2 جسم"
 },
@@ -1067,7 +1067,7 @@
 "fi": "keuhkot",
 "ar": "رئتين",
 "en": "lungs",
-"ex": "",
+"ex": "غالباً جمع: keuhkot (مفرد: keuhko)\nKeuhkot ovat terveet. = الرئتين سليمة.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1075,7 +1075,7 @@
 "fi": "maksa",
 "ar": "كبد",
 "en": "liver",
-"ex": "",
+"ex": "maksa – maksan – maksaa (وهي نفسها فعل maksaa = يدفع!)\nMaksa on tärkeä elin. = الكبد عضو مهم.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1083,7 +1083,7 @@
 "fi": "munuaiset",
 "ar": "كلى",
 "en": "kidneys",
-"ex": "",
+"ex": "مفرد: munuainen – munuaisen · جمع: munuaiset\nMunuaiset puhdistavat veren. = الكلى بتنضف الدم.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1091,7 +1091,7 @@
 "fi": "aivot",
 "ar": "مخ",
 "en": "brain",
-"ex": "",
+"ex": "غالباً جمع: aivot (مفرد: aivo)\nAivot tarvitsevat unta. = المخ محتاج نوم.",
 "mn": "",
 "deck": "K2 جسم"
 },
@@ -1099,7 +1099,7 @@
 "fi": "Apua!",
 "ar": "الحقوني!",
 "en": "Help!",
-"ex": "",
+"ex": "apu – avun – apua · auttaa = يساعد\nApua! Soittakaa ambulanssi! = الحقوني! كلموا الإسعاف!",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1107,7 +1107,7 @@
 "fi": "ensiapu",
 "ar": "إسعاف أولي",
 "en": "first aid",
-"ex": "",
+"ex": "ensi (أول) + apu (مساعدة)\nTarvitsen ensiapua! = محتاج إسعاف أولي!",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1115,7 +1115,7 @@
 "fi": "hätänumero 112",
 "ar": "رقم الطوارئ",
 "en": "emergency number",
-"ex": "",
+"ex": "hätä (طوارئ) + numero (رقم)\nSoita hätänumeroon 112. = اتصل برقم الطوارئ 112.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1123,7 +1123,7 @@
 "fi": "ambulanssi",
 "ar": "سيارة إسعاف",
 "en": "ambulance",
-"ex": "",
+"ex": "ambulanssi – ambulanssin – ambulanssia\nAmbulanssi tulee heti. = الإسعاف جاي فوراً.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1131,7 +1131,7 @@
 "fi": "terveyskeskus",
 "ar": "مركز صحي",
 "en": "health centre",
-"ex": "",
+"ex": "terveys (صحة) + keskus (مركز)\nMenen terveyskeskukseen. = رايح المركز الصحي.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1139,7 +1139,7 @@
 "fi": "terveysasema",
 "ar": "مركز صحي",
 "en": "health station",
-"ex": "",
+"ex": "terveys (صحة) + asema (محطة/مركز)\nTerveysasema on lähellä kotia. = المركز الصحي قريب من البيت.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1147,7 +1147,7 @@
 "fi": "sairaala",
 "ar": "مستشفى",
 "en": "hospital",
-"ex": "",
+"ex": "sairaala – sairaalan – sairaalaa\nHän on sairaalassa. = هو في المستشفى.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1155,7 +1155,7 @@
 "fi": "neuvola",
 "ar": "مركز رعاية الأم والطفل",
 "en": "child/maternity clinic",
-"ex": "",
+"ex": "neuvo (نصيحة) → neuvola (مركز نصايح للأم والطفل)\nÄiti vie vauvan neuvolaan. = الأم بتودي البيبي للنوفولا.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1163,7 +1163,7 @@
 "fi": "päivystys",
 "ar": "طوارئ",
 "en": "emergency clinic",
-"ex": "",
+"ex": "päivystys – päivystyksen – päivystystä\nMenimme päivystykseen yöllä. = رحنا الطوارئ بالليل.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1171,7 +1171,7 @@
 "fi": "potilas",
 "ar": "مريض",
 "en": "patient",
-"ex": "",
+"ex": "potilas – potilaan – potilasta\nPotilas odottaa lääkäriä. = المريض مستني الدكتور.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1179,7 +1179,7 @@
 "fi": "lääkäri",
 "ar": "دكتور",
 "en": "doctor",
-"ex": "",
+"ex": "lääkäri – lääkärin – lääkäriä\nMinulla on aika lääkärille. = عندي ميعاد مع الدكتور.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1187,7 +1187,7 @@
 "fi": "sairaanhoitaja",
 "ar": "ممرض",
 "en": "nurse",
-"ex": "",
+"ex": "sairaan (مريض) + hoitaja (اللي بيعالج)\nSairaanhoitaja mittaa verenpaineen. = الممرضة بتقيس الضغط.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1195,7 +1195,7 @@
 "fi": "terveydenhoitaja",
 "ar": "ممرض صحة عامة",
 "en": "public health nurse",
-"ex": "",
+"ex": "terveyden (صحة) + hoitaja\nTerveydenhoitaja antaa rokotuksen. = ممرض الصحة بيدّي التطعيم.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1203,7 +1203,7 @@
 "fi": "kätilö",
 "ar": "قابلة",
 "en": "midwife",
-"ex": "",
+"ex": "kätilö – kätilön – kätilöä\nKätilö auttaa synnytyksessä. = القابلة بتساعد في الولادة.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1211,7 +1211,7 @@
 "fi": "psykologi",
 "ar": "أخصائي نفسي",
 "en": "psychologist",
-"ex": "",
+"ex": "psykologi – psykologin – psykologia\nPuhun psykologin kanssa. = بتكلم مع الأخصائي النفسي.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1219,7 +1219,7 @@
 "fi": "vastaanotto",
 "ar": "عيادة / استقبال",
 "en": "appointment / reception",
-"ex": "",
+"ex": "vastaan (قبل) + otto (أخذ) = استقبال / عيادة\nLääkärin vastaanotto on kello yhdeksän. = عيادة الدكتور الساعة 9.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1227,7 +1227,7 @@
 "fi": "ajanvaraus",
 "ar": "حجز موعد",
 "en": "appointment booking",
-"ex": "",
+"ex": "aika (وقت) + varaus (حجز)\nTeen ajanvarauksen puhelimella. = بحجز موعد بالتليفون.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1235,7 +1235,7 @@
 "fi": "varata aika",
 "ar": "يحجز موعد",
 "en": "to book an appointment",
-"ex": "",
+"ex": "حاضر: varaan · ماضي: varasin · مستقبل: varaan huomenna\nHaluan varata ajan lääkärille. = عايز أحجز ميعاد مع الدكتور.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1243,7 +1243,7 @@
 "fi": "soittoaika",
 "ar": "وقت الاتصال",
 "en": "phone hours",
-"ex": "",
+"ex": "soitto (اتصال) + aika (وقت)\nSoittoaika on kello 8–9. = وقت الاتصال من 8 لـ 9.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1251,7 +1251,7 @@
 "fi": "laboratorio",
 "ar": "معمل",
 "en": "laboratory",
-"ex": "",
+"ex": "laboratorio = labra (عامية)\nMenen laboratorioon verikokeeseen. = رايح المعمل لتحليل دم.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1259,7 +1259,7 @@
 "fi": "verikoe",
 "ar": "تحليل دم",
 "en": "blood test",
-"ex": "",
+"ex": "veri (دم) + koe (فحص)\nVerikoe otetaan aamulla. = تحليل الدم بيتاخد الصبح.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1267,7 +1267,7 @@
 "fi": "näyte",
 "ar": "عينة",
 "en": "sample",
-"ex": "",
+"ex": "näyte – näytteen – näytettä\nAnna näyte laboratoriossa. = ادي عينة في المعمل.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1275,7 +1275,7 @@
 "fi": "rokotus",
 "ar": "تطعيم",
 "en": "vaccination",
-"ex": "",
+"ex": "rokotus – rokotuksen – rokotusta\nSain flunssarokotuksen. = خدت تطعيم الإنفلونزا.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1283,7 +1283,7 @@
 "fi": "bakteeri",
 "ar": "بكتيريا",
 "en": "bacterium",
-"ex": "",
+"ex": "bakteeri – bakteerin – bakteeria\nBakteeri aiheuttaa tulehduksen. = البكتيريا بتسبب التهاب.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1291,7 +1291,7 @@
 "fi": "virus",
 "ar": "فيروس",
 "en": "virus",
-"ex": "",
+"ex": "virus – viruksen – virusta\nFlunssa johtuu viruksesta. = الإنفلونزا سببها فيروس.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1299,7 +1299,7 @@
 "fi": "oire",
 "ar": "عرض",
 "en": "symptom",
-"ex": "",
+"ex": "oire – oireen – oiretta\nMitkä ovat oireesi? = إيه أعراضك؟",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1307,7 +1307,7 @@
 "fi": "sattua",
 "ar": "يوجع (+ MIHIN)",
 "en": "to hurt, to happen",
-"ex": "",
+"ex": "حاضر: sattuu · ماضي: sattui · مستقبل: sattuu huomenna\nPäähän sattuu. = راسي بتوجعني.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1315,7 +1315,7 @@
 "fi": "tauti",
 "ar": "مرض",
 "en": "disease",
-"ex": "",
+"ex": "tauti – taudin – tautia (= sairaus)\nSe on vaarallinen tauti. = ده مرض خطير.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1323,7 +1323,7 @@
 "fi": "tulehdus",
 "ar": "التهاب",
 "en": "inflammation",
-"ex": "",
+"ex": "tulehdus – tulehduksen – tulehdusta · الفعل: tulehtua\nKorvatulehdus on kivulias. = التهاب الودن مؤلم.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1331,7 +1331,7 @@
 "fi": "korvatulehdus",
 "ar": "التهاب الودن",
 "en": "ear infection",
-"ex": "",
+"ex": "korva (ودن) + tulehdus (التهاب)\nLapsella on korvatulehdus. = الطفل عنده التهاب ودن.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1339,7 +1339,7 @@
 "fi": "vatsatauti",
 "ar": "نزلة معوية",
 "en": "stomach bug",
-"ex": "",
+"ex": "vatsa (بطن) + tauti (مرض)\nMeillä on vatsatauti kotona. = عندنا نزلة معوية في البيت.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1347,7 +1347,7 @@
 "fi": "oksennus",
 "ar": "ترجيع",
 "en": "vomiting",
-"ex": "",
+"ex": "oksennus ← oksentaa = يرجّع\nOksennus alkoi yöllä. = الترجيع بدأ بالليل.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1355,7 +1355,7 @@
 "fi": "ripuli",
 "ar": "إسهال",
 "en": "diarrhoea",
-"ex": "",
+"ex": "ripuli – ripulin – ripulia\nMinulla on ripuli. = عندي إسهال.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1363,7 +1363,7 @@
 "fi": "allergia",
 "ar": "حساسية",
 "en": "allergy",
-"ex": "",
+"ex": "allergia – allergian – allergiaa\nMinulla on pähkinäallergia. = عندي حساسية مكسرات.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1371,7 +1371,7 @@
 "fi": "ihottuma",
 "ar": "طفح جلدي",
 "en": "rash",
-"ex": "",
+"ex": "iho (جلد) + ihottuma · ihottuma – ihottuman – ihottumaa\nKäteen tuli ihottuma. = ظهر طفح على إيدي.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1379,7 +1379,7 @@
 "fi": "verenpaine",
 "ar": "ضغط الدم",
 "en": "blood pressure",
-"ex": "",
+"ex": "veren (دم) + paine (ضغط)\nVerenpaine on korkea. = ضغط الدم عالي.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1387,7 +1387,7 @@
 "fi": "sydäninfarkti",
 "ar": "جلطة قلب",
 "en": "heart attack",
-"ex": "",
+"ex": "sydän (قلب) + infarkti\nIsä sai sydäninfarktin. = أبويا جاله جلطة قلب.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1395,7 +1395,7 @@
 "fi": "sydänkohtaus",
 "ar": "جلطة قلب",
 "en": "heart attack",
-"ex": "",
+"ex": "sydän (قلب) + kohtaus (نوبة)\nHän sai sydänkohtauksen. = جاله نوبة قلب.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1403,7 +1403,7 @@
 "fi": "syöpä",
 "ar": "سرطان",
 "en": "cancer",
-"ex": "",
+"ex": "syöpä – syövän – syöpää\nSyöpä on vakava sairaus. = السرطان مرض خطير.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1411,7 +1411,7 @@
 "fi": "mielenterveys",
 "ar": "صحة نفسية",
 "en": "mental health",
-"ex": "",
+"ex": "mieli (عقل/نفس) + terveys (صحة)\nMielenterveys on tärkeä. = الصحة النفسية مهمة.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1419,7 +1419,7 @@
 "fi": "masennus",
 "ar": "اكتئاب",
 "en": "depression",
-"ex": "",
+"ex": "masentunut (مكتئب) ← masennus (اكتئاب)\nMasennus vaatii hoitoa. = الاكتئاب محتاج علاج.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1427,7 +1427,7 @@
 "fi": "ahdistus",
 "ar": "قلق",
 "en": "anxiety",
-"ex": "",
+"ex": "ahdistunut (قلقان) ← ahdistus (قلق)\nAhdistus tuntuu rinnassa. = القلق بيتحس في الصدر.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1435,7 +1435,7 @@
 "fi": "työuupumus",
 "ar": "إرهاق شغل",
 "en": "burnout",
-"ex": "",
+"ex": "työ (شغل) + uupumus (إرهاق)\nTyöuupumus voi tulla stressistä. = الإرهاق ممكن يجي من الضغط.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1443,7 +1443,7 @@
 "fi": "stressi",
 "ar": "ضغط / توتر",
 "en": "stress",
-"ex": "",
+"ex": "stressi – stressin – stressiä · الفعل: stressata\nMinulla on paljon stressiä. = عندي ضغط كتير.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1451,7 +1451,7 @@
 "fi": "hoito",
 "ar": "علاج",
 "en": "treatment",
-"ex": "",
+"ex": "hoito – hoidon – hoitoa · الفعل: hoitaa\nHoito alkaa huomenna. = العلاج بيبدأ بكرة.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1459,7 +1459,7 @@
 "fi": "resepti",
 "ar": "روشتة",
 "en": "prescription",
-"ex": "",
+"ex": "resepti – reseptin – reseptiä\nLääkäri kirjoittaa reseptin. = الدكتور بيكتب روشتة.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1467,7 +1467,7 @@
 "fi": "lääke",
 "ar": "دوا",
 "en": "medicine",
-"ex": "",
+"ex": "lääke – lääkkeen – lääkettä · جمع: lääkkeet\nOtan lääkettä aamulla. = باخد الدوا الصبح.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1475,7 +1475,7 @@
 "fi": "lääkekuuri",
 "ar": "كورس دوا",
 "en": "course of medication",
-"ex": "",
+"ex": "lääke (دوا) + kuuri (كورس)\nLääkekuuri kestää viikon. = كورس الدوا بياخد أسبوع.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1483,7 +1483,7 @@
 "fi": "ottaa lääkettä",
 "ar": "ياخد دوا",
 "en": "to take medicine",
-"ex": "",
+"ex": "حاضر: otan · ماضي: otin · مستقبل: otan huomenna\nOtan lääkettä kolme kertaa päivässä. = باخد الدوا 3 مرات في اليوم.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1491,7 +1491,7 @@
 "fi": "syödä lääkettä",
 "ar": "ياخد دوا",
 "en": "to take medicine",
-"ex": "",
+"ex": "حاضر: syön · ماضي: söin · مستقبل: syön huomenna\nSyön lääkettä illalla. = باخد الدوا بالليل.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1499,7 +1499,7 @@
 "fi": "levätä",
 "ar": "يرتاح",
 "en": "to rest",
-"ex": "",
+"ex": "حاضر: lepään · ماضي: lepäsin · مستقبل: lepään huomenna\nSinun pitää levätä. = لازم ترتاح.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1507,7 +1507,7 @@
 "fi": "lepo",
 "ar": "راحة",
 "en": "rest",
-"ex": "",
+"ex": "lepo – levon – lepoa\nTarvitsen lepoa. = محتاج راحة.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1515,7 +1515,7 @@
 "fi": "parantua",
 "ar": "يتعافى (+ sta/stä)",
 "en": "to recover",
-"ex": "",
+"ex": "حاضر: paranen · ماضي: paranin · مستقبل: paranen pian\nHän paranee flunssasta. = هو بيتعافى من الإنفلونزا.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1523,7 +1523,7 @@
 "fi": "Parane pian!",
 "ar": "ألف سلامة!",
 "en": "Get well soon!",
-"ex": "",
+"ex": "أمر من parantua · paraneminen = التعافي\nParane pian! – Kiitos! = ألف سلامة! – شكراً!",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1531,7 +1531,7 @@
 "fi": "Pikaista paranemista!",
 "ar": "الشفاء العاجل!",
 "en": "Speedy recovery!",
-"ex": "",
+"ex": "pikainen (سريع) + paraneminen (تعافي)\nPikaista paranemista sinulle! = ألف سلامة ليك!",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1539,7 +1539,7 @@
 "fi": "kuume",
 "ar": "حرارة / سخونية",
 "en": "fever",
-"ex": "",
+"ex": "kuume – kuumeen – kuumetta · kuuma = سخن\nHannalla oli kuumetta. = Hanna كان عندها حرارة.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1547,7 +1547,7 @@
 "fi": "kuumemittari",
 "ar": "ترمومتر",
 "en": "thermometer",
-"ex": "",
+"ex": "kuume (حرارة) + mittari (جهاز قياس)\nPedro etsi kuumemittaria. = Pedro بيدور على ترمومتر.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1555,7 +1555,7 @@
 "fi": "tulikuuma",
 "ar": "سخن زي النار",
 "en": "burning hot",
-"ex": "",
+"ex": "tuli (نار) + kuuma (سخن)\nOtsa oli tulikuuma. = الجبهة كانت سخنة نار.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1563,7 +1563,7 @@
 "fi": "kurkku",
 "ar": "زور / حلق",
 "en": "throat",
-"ex": "",
+"ex": "kurkku – kurkun – kurkkua\nKurkku on tosiaan turvonnut. = الزور فعلاً ورمان.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1571,7 +1571,7 @@
 "fi": "turvonnut",
 "ar": "ورمان",
 "en": "swollen",
-"ex": "",
+"ex": "turvota (يتورم) → turvonnut (ورمان)\nJalka on turvonnut. = الرجل ورمانة.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1579,7 +1579,7 @@
 "fi": "labra",
 "ar": "معمل تحاليل",
 "en": "lab",
-"ex": "",
+"ex": "labra = laboratorio (عامية)\nVoit mennä labraan saman tien. = تقدر تروح المعمل فوراً.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1587,7 +1587,7 @@
 "fi": "lääkärintodistus",
 "ar": "شهادة طبية",
 "en": "doctor's certificate",
-"ex": "",
+"ex": "lääkäri (دكتور) + todistus (شهادة)\nTarvitsen lääkärintodistuksen. = محتاج شهادة طبية.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1595,7 +1595,7 @@
 "fi": "sairausloma",
 "ar": "إجازة مرضية",
 "en": "sick leave",
-"ex": "",
+"ex": "sairaus (مرض) + loma (إجازة)\nOlen sairauslomalla. = أنا في إجازة مرضية.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1603,7 +1603,7 @@
 "fi": "sairaus",
 "ar": "مرض",
 "en": "illness",
-"ex": "",
+"ex": "sairaus – sairauden – sairautta · sairas = مريض\nOlen poissa töistä sairauden vuoksi. = غايب عن الشغل بسبب المرض.",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1611,7 +1611,7 @@
 "fi": "kunnossa",
 "ar": "بخير / كويس",
 "en": "in good shape",
-"ex": "",
+"ex": "kunto – kunnon – kuntoa · kunnossa = في حالة\nOletko kunnossa? = إنت بخير؟",
 "mn": "",
 "deck": "K2 مرض وصحة"
 },
@@ -1619,7 +1619,7 @@
 "fi": "Mikä sinulla on?",
 "ar": "مالك؟ / عندك إيه؟",
 "en": "What's wrong with you?",
-"ex": "",
+"ex": "المعنى الحرفي: إيه اللي عندك؟ · عامية: Mikä sulla on?\n– Mikä sinulla on? – Minulla on kuume. = – مالك؟ – عندي حرارة.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1627,7 +1627,7 @@
 "fi": "Mikä sulla on?",
 "ar": "مالك؟ (عامية)",
 "en": "What's wrong? (spoken)",
-"ex": "",
+"ex": "المكتوب: Mikä sinulla on?\nMikä sulla on? Näytät kalpealta. = مالك؟ شكلك شاحب.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1635,7 +1635,7 @@
 "fi": "Oletko kunnossa?",
 "ar": "إنت بخير؟",
 "en": "Are you OK?",
-"ex": "",
+"ex": "olla (يكون): olen · olet · on\nOletko kunnossa? – Olen, kiitos. = إنت بخير؟ – أيوه شكراً.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1643,7 +1643,7 @@
 "fi": "Ooks sä kunnossa?",
 "ar": "إنت بخير؟ (عامية)",
 "en": "Are you OK? (spoken)",
-"ex": "",
+"ex": "المكتوب: Oletko sinä kunnossa?\nOoks sä kunnossa? – En oikein. = إنت بخير؟ – مش أوي.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1651,7 +1651,7 @@
 "fi": "Miten sinä voit?",
 "ar": "صحتك عاملة إيه؟",
 "en": "How are you feeling?",
-"ex": "",
+"ex": "voida (حاله): voin · voit · voi\n– Miten sinä voit? – Voin hyvin. = – عامل إيه؟ – كويس.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1659,7 +1659,7 @@
 "fi": "Miten sä voit?",
 "ar": "صحتك عاملة إيه؟ (عامية)",
 "en": "How are you? (spoken)",
-"ex": "",
+"ex": "المكتوب: Miten sinä voit?\nMiten sä voit tänään? = عامل إيه النهارده؟",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1667,7 +1667,7 @@
 "fi": "Mikä hätänä?",
 "ar": "إيه المشكلة؟",
 "en": "What's the matter?",
-"ex": "",
+"ex": "hätä (ضيق / طوارئ) + -nä = إيه المشكلة\nMikä hätänä? Oletko sairas? = إيه المشكلة؟ إنت تعبان؟",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1675,7 +1675,7 @@
 "fi": "flunssa",
 "ar": "برد / إنفلونزا",
 "en": "cold / flu",
-"ex": "",
+"ex": "flunssa – flunssan – flunssaa\nMinulla on flunssa. = عندي برد.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1683,7 +1683,7 @@
 "fi": "yskä",
 "ar": "كحة",
 "en": "cough",
-"ex": "",
+"ex": "yskä – yskän – yskää · الفعل: yskiä\nMinulla on yskä. = عندي كحة.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1691,7 +1691,7 @@
 "fi": "nuha",
 "ar": "زكام",
 "en": "runny nose",
-"ex": "",
+"ex": "nuha – nuhan – nuhaa\nMinulla on nuha. = عندي زكام.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1699,7 +1699,7 @@
 "fi": "kuumetta",
 "ar": "حرارة",
 "en": "fever (Minulla on kuumetta)",
-"ex": "",
+"ex": "kuume – kuumeen – kuumetta (partitive بعد on)\nMinulla on kuumetta. = عندي حرارة.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1707,7 +1707,7 @@
 "fi": "pää kipeä",
 "ar": "راسي بتوجعني",
 "en": "headache",
-"ex": "",
+"ex": "pää (راس) + kipeä (بيوجع)\nMinulla on pää kipeä. = راسي بتوجعني.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1715,7 +1715,7 @@
 "fi": "päänsärky",
 "ar": "صداع",
 "en": "headache",
-"ex": "",
+"ex": "pään (راس) + särky (وجع)\nMinulla on päänsärky. = عندي صداع.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1723,7 +1723,7 @@
 "fi": "kurkku kipeä",
 "ar": "زوري بيوجعني",
 "en": "sore throat",
-"ex": "",
+"ex": "kurkku (زور) + kipeä (بيوجع)\nMinulla on kurkku kipeä. = زوري بيوجعني.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1731,7 +1731,7 @@
 "fi": "selkä kipeä",
 "ar": "ضهري بيوجعني",
 "en": "back pain",
-"ex": "",
+"ex": "selkä (ضهر) + kipeä (بيوجع)\nMinulla on selkä kipeä. = ضهري بيوجعني.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1739,7 +1739,7 @@
 "fi": "vatsa kipeä",
 "ar": "بطني بتوجعني",
 "en": "stomach ache",
-"ex": "",
+"ex": "vatsa (بطن) + kipeä (بيوجع)\nMinulla on vatsa kipeä. = بطني بتوجعني.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1747,7 +1747,7 @@
 "fi": "hyvä olo",
 "ar": "إحساس كويس",
 "en": "feeling good",
-"ex": "",
+"ex": "olo – olon – oloa · hyvä = كويس\nMinulla on hyvä olo. = إحساسي كويس.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1755,7 +1755,7 @@
 "fi": "huono olo",
 "ar": "إحساس وحش",
 "en": "feeling bad",
-"ex": "",
+"ex": "olo – olon – oloa · huono = وحش\nMinulla on huono olo. = إحساسي وحش.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1763,7 +1763,7 @@
 "fi": "paha olo",
 "ar": "إحساس سيئ",
 "en": "feeling awful",
-"ex": "",
+"ex": "olo – olon – oloa · paha = سيئ\nMinulla on paha olo. = إحساسي سيئ جداً.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1771,7 +1771,7 @@
 "fi": "vilustunut",
 "ar": "واخد برد",
 "en": "has caught a cold",
-"ex": "",
+"ex": "vilustua (ياخد برد): vilustun · vilustuin\nOlen vilustunut. = أنا واخد برد.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1779,7 +1779,7 @@
 "fi": "hyvässä kunnossa",
 "ar": "في حالة كويسة",
 "en": "in good shape",
-"ex": "",
+"ex": "kunto – kunnon – kuntoa · hyvässä = في حالة كويسة\nOlen hyvässä kunnossa. = أنا في حالة كويسة.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1787,7 +1787,7 @@
 "fi": "huonossa kunnossa",
 "ar": "في حالة وحشة",
 "en": "in bad shape",
-"ex": "",
+"ex": "kunto – kunnon – kuntoa · huonossa = في حالة وحشة\nOlen huonossa kunnossa. = حالتي وحشة.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1795,7 +1795,7 @@
 "fi": "väsynyt",
 "ar": "تعبان",
 "en": "tired",
-"ex": "",
+"ex": "väsyä (يتعب): väsyn · väsyin\nOlen väsynyt. = أنا تعبان.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1803,7 +1803,7 @@
 "fi": "uupunut",
 "ar": "منهك",
 "en": "exhausted",
-"ex": "",
+"ex": "uupua (ينهك): uuvun · uupui\nOlen uupunut. = أنا منهك.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1811,7 +1811,7 @@
 "fi": "ahdistunut",
 "ar": "قلقان",
 "en": "anxious",
-"ex": "",
+"ex": "ahdistunut ← ahdistus (قلق)\nOlen ahdistunut. = أنا قلقان.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1819,7 +1819,7 @@
 "fi": "masentunut",
 "ar": "مكتئب",
 "en": "depressed",
-"ex": "",
+"ex": "masentunut ← masennus (اكتئاب)\nOlen masentunut. = أنا مكتئب.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1827,7 +1827,7 @@
 "fi": "terve",
 "ar": "سليم",
 "en": "healthy",
-"ex": "",
+"ex": "terve – terveen – tervettä · terveys = صحة\nOlen terve. = أنا سليم.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1835,7 +1835,7 @@
 "fi": "sairas",
 "ar": "مريض",
 "en": "sick",
-"ex": "",
+"ex": "sairas – sairaan – sairasta · sairaus = مرض\nOlen sairas. = أنا مريض.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1843,7 +1843,7 @@
 "fi": "kipeä",
 "ar": "تعبان / بيوجع",
 "en": "sore, ill",
-"ex": "",
+"ex": "kipeä – kipeän – kipeää · kipu = وجع\nKäsi on kipeä. = إيدي بتوجع.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1851,7 +1851,7 @@
 "fi": "kalpea",
 "ar": "شاحب",
 "en": "pale",
-"ex": "",
+"ex": "kalpea – kalpean – kalpeaa\nOlet kalpea. = إنت شاحب.",
 "mn": "",
 "deck": "K2 Miten voit"
 },
@@ -1859,7 +1859,7 @@
 "fi": "pitää huolta",
 "ar": "يهتم بـ (+ sta/stä)",
 "en": "to take care of",
-"ex": "",
+"ex": "حاضر: pidän · ماضي: pidin · مستقبل: pidän huolta huomenna\nPidä huolta itsestäsi! = اهتم بنفسك!",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1867,7 +1867,7 @@
 "fi": "opinnot",
 "ar": "دراسة",
 "en": "studies",
-"ex": "",
+"ex": "غالباً جمع: opinnot – opintojen\nOpinnot ovat raskaita. = الدراسة تقيلة.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1875,7 +1875,7 @@
 "fi": "stressata",
 "ar": "يتوتر / يسبب ضغط",
 "en": "to stress",
-"ex": "",
+"ex": "حاضر: stressaan · ماضي: stressasin · مستقبل: stressaan huomenna\nTyö stressaa minua. = الشغل بيجيب لي ضغط.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1883,7 +1883,7 @@
 "fi": "kiireinen",
 "ar": "مشغول",
 "en": "busy",
-"ex": "",
+"ex": "kiire (استعجال) → kiireinen (مشغول)\nOlen tänään kiireinen. = أنا مشغول النهارده.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1891,7 +1891,7 @@
 "fi": "yksinäisyys",
 "ar": "وحدة",
 "en": "loneliness",
-"ex": "",
+"ex": "yksin (لوحده) → yksinäinen → yksinäisyys\nYksinäisyys voi aiheuttaa pahaa oloa. = الوحدة ممكن تسبب إحساس سيئ.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1899,7 +1899,7 @@
 "fi": "aiheuttaa",
 "ar": "يسبب (+ P)",
 "en": "to cause",
-"ex": "",
+"ex": "حاضر: aiheutan · ماضي: aiheutin · + partitive\nStressi aiheuttaa päänsärkyä. = الضغط بيسبب صداع.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1907,7 +1907,7 @@
 "fi": "liikkua",
 "ar": "يتحرك",
 "en": "to move",
-"ex": "",
+"ex": "حاضر: liikun · ماضي: liikuin · مستقبل: liikun huomenna\nLiiku säännöllisesti! = اتحرك بانتظام!",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1915,7 +1915,7 @@
 "fi": "säännöllisesti",
 "ar": "بانتظام",
 "en": "regularly",
-"ex": "",
+"ex": "sääntö (قاعدة) → säännöllinen → säännöllisesti\nKäyn säännöllisesti lenkillä. = بروح أمشي بانتظام.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1923,7 +1923,7 @@
 "fi": "liikunta",
 "ar": "رياضة",
 "en": "exercise",
-"ex": "",
+"ex": "liikkua (يتحرك) → liikunta (رياضة)\nLiikunta on tärkeä osa hyvinvointia. = الرياضة جزء مهم من الصحة.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1931,7 +1931,7 @@
 "fi": "hyvinvointi",
 "ar": "صحة وراحة",
 "en": "wellbeing",
-"ex": "",
+"ex": "hyvin (كويس) + vointi (حالة)\nLiikunta lisää hyvinvointia. = الرياضة بتزود الراحة والصحة.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1939,7 +1939,7 @@
 "fi": "aikuinen",
 "ar": "بالغ",
 "en": "adult",
-"ex": "",
+"ex": "aikuinen – aikuisen – aikuista · جمع: aikuiset\nAikuinen tarvitsee 7–9 tuntia unta. = البالغ محتاج 7-9 ساعات نوم.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1947,7 +1947,7 @@
 "fi": "vähintään",
 "ar": "على الأقل",
 "en": "at least",
-"ex": "",
+"ex": "vähän (شوية) → vähintään (على الأقل)\nLiiku vähintään tunti päivässä. = اتحرك ساعة على الأقل في اليوم.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1955,7 +1955,7 @@
 "fi": "reipas",
 "ar": "نشيط",
 "en": "brisk",
-"ex": "",
+"ex": "reipas – reippaan – reipasta\nReipas kävely on hyvää liikuntaa. = المشي النشيط رياضة كويسة.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1963,7 +1963,7 @@
 "fi": "arki",
 "ar": "أيام العمل",
 "en": "weekdays",
-"ex": "",
+"ex": "arki – arjen – arkea · arkena = في أيام العمل\nArkena herään kuudelta. = في أيام العمل بصحى الساعة 6.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1971,7 +1971,7 @@
 "fi": "helposti",
 "ar": "بسهولة",
 "en": "easily",
-"ex": "",
+"ex": "helppo (سهل) → helposti (بسهولة)\nVoit helposti lisätä liikuntaa. = تقدر بسهولة تزود الحركة.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1979,7 +1979,7 @@
 "fi": "hyötyliikunta",
 "ar": "حركة يومية مفيدة",
 "en": "everyday activity",
-"ex": "",
+"ex": "hyöty (فايدة) + liikunta (حركة)\nPortaiden käyttö on hyötyliikuntaa. = استخدام السلم حركة مفيدة.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1987,7 +1987,7 @@
 "fi": "taukojumppa",
 "ar": "تمارين الاستراحة",
 "en": "exercise break",
-"ex": "",
+"ex": "tauko (استراحة) + jumppa (تمارين)\nTee taukojumppa työpäivän aikana. = اعمل تمارين استراحة وقت الشغل.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -1995,7 +1995,7 @@
 "fi": "monipuolisesti",
 "ar": "بتنوع",
 "en": "in a varied way",
-"ex": "",
+"ex": "moni (كتير) + puoli → monipuolinen → monipuolisesti\nSyö monipuolisesti! = كُل بتنوع!",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2003,7 +2003,7 @@
 "fi": "ravinto",
 "ar": "غذاء",
 "en": "nutrition",
-"ex": "",
+"ex": "ravinto – ravinnon – ravintoa\nRavinto vaikuttaa jaksamiseen. = الغذاء بيأثر على التحمل.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2011,7 +2011,7 @@
 "fi": "vaikuttaa",
 "ar": "يؤثر على (+ MIHIN)",
 "en": "to affect",
-"ex": "",
+"ex": "حاضر: vaikutan · ماضي: vaikutin · + MIHIN\nUni vaikuttaa mielialaan. = النوم بيأثر على المزاج.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2019,7 +2019,7 @@
 "fi": "fyysinen",
 "ar": "جسدي",
 "en": "physical",
-"ex": "",
+"ex": "fyysinen – fyysisen – fyysistä\nFyysinen jaksaminen on tärkeää. = التحمل الجسدي مهم.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2027,7 +2027,7 @@
 "fi": "psyykkinen",
 "ar": "نفسي",
 "en": "mental",
-"ex": "",
+"ex": "psyykkinen – psyykkisen – psyykkistä\nPsyykkinen hyvinvointi on tärkeää. = الصحة النفسية مهمة.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2035,7 +2035,7 @@
 "fi": "jaksaminen",
 "ar": "قدرة على التحمل",
 "en": "coping, stamina",
-"ex": "",
+"ex": "jaksaa (يقدر ويتحمل) → jaksaminen\nRuoka vaikuttaa jaksamiseen. = الأكل بيأثر على التحمل.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2043,7 +2043,7 @@
 "fi": "kuulua",
 "ar": "ينتمي (+ MIHIN)",
 "en": "to belong",
-"ex": "",
+"ex": "حاضر: kuulun · ماضي: kuuluin · + MIHIN\nKasvikset kuuluvat terveelliseen ruokavalioon. = الخضار جزء من الأكل الصحي.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2051,7 +2051,7 @@
 "fi": "terveellinen",
 "ar": "صحي",
 "en": "healthy",
-"ex": "",
+"ex": "terve (سليم) → terveys (صحة) → terveellinen (صحي)\nKala on terveellistä. = السمك صحي.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2059,7 +2059,7 @@
 "fi": "ruokavalio",
 "ar": "نظام غذائي",
 "en": "diet",
-"ex": "",
+"ex": "ruoka (أكل) + valio (اختيار)\nHänellä on terveellinen ruokavalio. = عنده نظام غذائي صحي.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2067,7 +2067,7 @@
 "fi": "täysjyväviljat",
 "ar": "حبوب كاملة",
 "en": "wholegrains",
-"ex": "",
+"ex": "täys (كامل) + jyvä (حبة) + vilja (حبوب)\nTäysjyväleipä on terveellistä. = عيش الحبوب الكاملة صحي.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2075,7 +2075,7 @@
 "fi": "tofu",
 "ar": "توفو",
 "en": "tofu",
-"ex": "",
+"ex": "tofu – tofun – tofua\nSyön tofua lounaaksi. = باكل توفو غدا.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2083,7 +2083,7 @@
 "fi": "pähkinä",
 "ar": "مكسرات",
 "en": "nut",
-"ex": "",
+"ex": "pähkinä – pähkinän – pähkinää · جمع: pähkinät\nPähkinät ovat terveellisiä. = المكسرات صحية.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2091,7 +2091,7 @@
 "fi": "rasvainen",
 "ar": "دهني",
 "en": "fatty",
-"ex": "",
+"ex": "rasva (دهن) → rasvainen (دهني)\nRasvainen kala on hyväksi. = السمك الدهني مفيد.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2099,7 +2099,7 @@
 "fi": "olla hyväksi",
 "ar": "مفيد",
 "en": "to be good for",
-"ex": "",
+"ex": "olla hyväksi + المستفيد (sydämelle = للقلب)\nLiikunta on hyväksi sydämelle. = الرياضة مفيدة للقلب.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2107,7 +2107,7 @@
 "fi": "runsaasti",
 "ar": "بكثرة",
 "en": "plenty",
-"ex": "",
+"ex": "runsas (غزير) → runsaasti (بكثرة)\nJuo runsaasti vettä. = اشرب مية كتير.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2115,7 +2115,7 @@
 "fi": "riittävästi",
 "ar": "بشكل كافي",
 "en": "enough",
-"ex": "",
+"ex": "riittää (يكفي) → riittävä → riittävästi\nNuku riittävästi! = نام كفاية!",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2123,7 +2123,7 @@
 "fi": "uni",
 "ar": "نوم",
 "en": "sleep",
-"ex": "",
+"ex": "uni – unen – unta · الفعل: nukkua = ينام\nUni on tärkeää. = النوم مهم.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2131,7 +2131,7 @@
 "fi": "enemmän",
 "ar": "أكتر",
 "en": "more",
-"ex": "",
+"ex": "paljon (كتير) – enemmän (أكتر) – eniten (الأكتر)\nLapset tarvitsevat enemmän unta. = الأطفال محتاجين نوم أكتر.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2139,7 +2139,7 @@
 "fi": "käyttö",
 "ar": "استخدام",
 "en": "use",
-"ex": "",
+"ex": "käyttö ← käyttää (يستخدم)\nPuhelimen käyttö häiritsee unta. = استخدام التليفون بيعطل النوم.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2147,7 +2147,7 @@
 "fi": "rauhoittua",
 "ar": "يهدأ",
 "en": "to calm down",
-"ex": "",
+"ex": "rauha (سلام / هدوء) → rauhoittua (يهدأ)\nAivot ehtivät rauhoittua. = المخ بيلحق يهدى.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2155,7 +2155,7 @@
 "fi": "rentoutua",
 "ar": "يسترخي",
 "en": "to relax",
-"ex": "",
+"ex": "rento (مسترخي) → rentoutua (يسترخي)\nRentoudun musiikin kanssa. = بسترخي مع الموسيقى.",
 "mn": "",
 "deck": "K2 Luetaan"
 },
@@ -2163,7 +2163,7 @@
 "fi": "pääasia",
 "ar": "الأهم",
 "en": "the main thing",
-"ex": "",
+"ex": "pää (راس) + asia (موضوع)\nPääasia on, että löydät sopivan tavan. = الأهم إنك تلاقي طريقة مناسبة.",
 "mn": "",
 "deck": "K2 Luetaan"
 }
