@@ -1,0 +1,2170 @@
+[
+{
+"fi": "yksi",
+"ar": "واحد",
+"en": "one",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "kaksi",
+"ar": "اتنين",
+"en": "two",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "kolme",
+"ar": "تلاتة",
+"en": "three",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "neljä",
+"ar": "أربعة",
+"en": "four",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "viisi",
+"ar": "خمسة",
+"en": "five",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "kuusi",
+"ar": "ستة",
+"en": "six",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "seitsemän",
+"ar": "سبعة",
+"en": "seven",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "kahdeksan",
+"ar": "تمانية",
+"en": "eight",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "yhdeksän",
+"ar": "تسعة",
+"en": "nine",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "kymmenen",
+"ar": "عشرة",
+"en": "ten",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "yksitoista",
+"ar": "احداشر",
+"en": "eleven",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "kaksitoista",
+"ar": "اتناشر",
+"en": "twelve",
+"ex": "",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "kello",
+"ar": "الساعة",
+"en": "clock, o'clock",
+"ex": "Kello on kolme.",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "yli",
+"ar": "بعد (الساعة)",
+"en": "past (minutes after the hour)",
+"ex": "Kello on viisi yli kolme.",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "vaille",
+"ar": "قبل / ناقص",
+"en": "to (minutes before the hour)",
+"ex": "Kello on viittä vaille neljä.",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "puoli",
+"ar": "نص",
+"en": "half",
+"ex": "Kello on puoli neljä.",
+"mn": "",
+"deck": "الساعة"
+},
+{
+"fi": "lähteä matkalle",
+"ar": "يبدأ رحلة",
+"en": "to set off on a trip",
+"ex": "Laiva lähtee Tallinnaan.",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "olla matkalla",
+"ar": "في رحلة / في الطريق",
+"en": "to be on a trip",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "saapua",
+"ar": "يوصل (إلى)",
+"en": "to arrive (+ MIHIN)",
+"ex": "Laiva saapuu Tallinnaan.",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "olla perillä",
+"ar": "وصل / في الوجهة",
+"en": "to have arrived",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "päästä",
+"ar": "يقدر يوصل / يوصل لـ",
+"en": "to get to (+ MIHIN)",
+"ex": "Miten he pääsevät satamasta asunnolle?",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "matkalippu",
+"ar": "تذكرة سفر",
+"en": "travel ticket",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "meno-paluu",
+"ar": "ذهاب وعودة",
+"en": "return trip",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "vaihto",
+"ar": "تغيير المواصلة",
+"en": "change / transfer",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "paikkavaraus",
+"ar": "حجز مقعد",
+"en": "seat reservation",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "varata",
+"ar": "يحجز",
+"en": "to book",
+"ex": "Pedro varaa laivaliput.",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "perua varaus",
+"ar": "يلغي الحجز",
+"en": "to cancel a booking",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "peruttu",
+"ar": "ملغي",
+"en": "cancelled",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "passi",
+"ar": "جواز سفر",
+"en": "passport",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "viisumi",
+"ar": "فيزا",
+"en": "visa",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "matkavakuutus",
+"ar": "تأمين سفر",
+"en": "travel insurance",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "tulli",
+"ar": "جمارك",
+"en": "customs",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "matkailu",
+"ar": "سياحة",
+"en": "tourism",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "turisti",
+"ar": "سائح",
+"en": "tourist",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "opas",
+"ar": "مرشد سياحي",
+"en": "guide",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "nähtävyys",
+"ar": "معلم سياحي",
+"en": "sight, attraction",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "kiertoajelu",
+"ar": "جولة سياحية",
+"en": "sightseeing tour",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "retki",
+"ar": "رحلة قصيرة",
+"en": "excursion",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "raide",
+"ar": "مسار / خط القطار",
+"en": "track",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "laituri",
+"ar": "رصيف القطار",
+"en": "platform",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "vaunu",
+"ar": "عربة قطار",
+"en": "carriage",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "hytti",
+"ar": "كابينة",
+"en": "cabin",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "makuuhytti",
+"ar": "كابينة نوم",
+"en": "sleeper cabin",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "pääteasema",
+"ar": "المحطة الأخيرة",
+"en": "terminus",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "lento",
+"ar": "رحلة طيران",
+"en": "flight",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "lentolippu",
+"ar": "تذكرة طيران",
+"en": "flight ticket",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "käsimatkatavara",
+"ar": "شنطة اليد",
+"en": "hand luggage",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "turvatarkastus",
+"ar": "تفتيش أمني",
+"en": "security check",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "lähtöportti",
+"ar": "بوابة المغادرة",
+"en": "departure gate",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "laskeutua",
+"ar": "يهبط",
+"en": "to land",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "terminaali",
+"ar": "صالة / محطة",
+"en": "terminal",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "kansi",
+"ar": "سطح السفينة",
+"en": "deck",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "kauas",
+"ar": "لـ مكان بعيد",
+"en": "(to) far",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "kaukana",
+"ar": "بعيد",
+"en": "far away",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "kaukaa",
+"ar": "من بعيد",
+"en": "from far",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "lähelle",
+"ar": "لـ مكان قريب",
+"en": "(to) near",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "lähellä",
+"ar": "قريب",
+"en": "nearby",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "läheltä",
+"ar": "من قريب",
+"en": "from nearby",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "majoitus",
+"ar": "سكن / إقامة",
+"en": "accommodation",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "vuokrata",
+"ar": "يأجّر",
+"en": "to rent",
+"ex": "Voit vuokrata auton.",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "ratikka",
+"ar": "ترام",
+"en": "tram",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "aikataulu",
+"ar": "جدول مواعيد",
+"en": "timetable",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "ehtiä",
+"ar": "يلحق",
+"en": "to make it in time",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "satama",
+"ar": "ميناء",
+"en": "harbour",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "avaimet",
+"ar": "مفاتيح",
+"en": "keys",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "tarvita",
+"ar": "يحتاج",
+"en": "to need",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "yöpyä",
+"ar": "يبات",
+"en": "to stay overnight",
+"ex": "Missä he aikovat yöpyä Tallinnassa?",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "aikoa",
+"ar": "ينوي",
+"en": "to intend",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "työkaveri",
+"ar": "زميل شغل",
+"en": "colleague",
+"ex": "",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "mihin aikaan",
+"ar": "الساعة كام",
+"en": "at what time",
+"ex": "Mihin aikaan laiva lähtee?",
+"mn": "",
+"deck": "K1 سفر"
+},
+{
+"fi": "kallis",
+"ar": "غالي",
+"en": "expensive",
+"ex": "Pedro kävi lounaalla kalliissa ravintolassa. (kallis - kallista - kallii-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "puhelin",
+"ar": "تليفون",
+"en": "phone",
+"ex": "Odota hetki, olen puhelimessa! (puhelin - puhelinta - puhelime-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "kokous",
+"ar": "اجتماع",
+"en": "meeting",
+"ex": "(kokous - kokousta - kokoukse-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "hotelli",
+"ar": "فندق",
+"en": "hotel",
+"ex": "(hotelli - hotellia - hotelli-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "järvi",
+"ar": "بحيرة",
+"en": "lake",
+"ex": "(järvi - järveä - järve-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "uusi",
+"ar": "جديد",
+"en": "new",
+"ex": "(uusi - uutta - uude-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "suomalainen",
+"ar": "فنلندي",
+"en": "Finn / Finnish",
+"ex": "(suomalainen - suomalaista - suomalaise-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "huone",
+"ar": "غرفة",
+"en": "room",
+"ex": "(huone - huonetta - huonee-)",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "tyttö",
+"ar": "بنت",
+"en": "girl",
+"ex": "",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "koulu",
+"ar": "مدرسة",
+"en": "school",
+"ex": "",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "ihana",
+"ar": "جميل / رائع",
+"en": "lovely, wonderful",
+"ex": "",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "kuu",
+"ar": "قمر / شهر",
+"en": "moon / month",
+"ex": "",
+"mn": "",
+"deck": "K1 أنواع الكلمات"
+},
+{
+"fi": "varmasti",
+"ar": "أكيد",
+"en": "surely",
+"ex": "Hannalla oli varmasti kuumetta.",
+"mn": "",
+"deck": "K2 Pikkusanat"
+},
+{
+"fi": "lopulta",
+"ar": "في النهاية",
+"en": "finally",
+"ex": "Lopulta hän löysi sen.",
+"mn": "",
+"deck": "K2 Pikkusanat"
+},
+{
+"fi": "tosiaan",
+"ar": "فعلاً",
+"en": "indeed",
+"ex": "Kurkku on tosiaan turvonnut.",
+"mn": "",
+"deck": "K2 Pikkusanat"
+},
+{
+"fi": "saman tien",
+"ar": "على طول / فوراً",
+"en": "right away (= heti)",
+"ex": "Voit mennä labraan saman tien.",
+"mn": "",
+"deck": "K2 Pikkusanat"
+},
+{
+"fi": "varten",
+"ar": "علشان / لأجل (+ partitive)",
+"en": "for (P + varten)",
+"ex": "Tässä on lääkärintodistus sairauslomaa varten.",
+"mn": "",
+"deck": "K2 Pikkusanat"
+},
+{
+"fi": "vuoksi",
+"ar": "بسبب (+ genitive)",
+"en": "because of (G + vuoksi)",
+"ex": "Olen poissa töistä sairauden vuoksi.",
+"mn": "",
+"deck": "K2 Pikkusanat"
+},
+{
+"fi": "taas",
+"ar": "تاني / مرة تانية",
+"en": "again",
+"ex": "Tuon todistuksen sitten kun olen taas kunnossa.",
+"mn": "",
+"deck": "K2 Pikkusanat"
+},
+{
+"fi": "tässä on...",
+"ar": "هنا / اتفضل...",
+"en": "here is...",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "onks sulla hetki aikaa?",
+"ar": "عندك لحظة؟ (عامية)",
+"en": "do you have a moment? (spoken)",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "tuota...",
+"ar": "يعني... / امم...",
+"en": "well... (filler, spoken)",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "voi ei",
+"ar": "يا نهار! / أوه لا",
+"en": "oh no",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "eiku",
+"ar": "لا بل... / لا قصدي",
+"en": "no I mean... (spoken for 'ei vaan')",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "ai?!",
+"ar": "بجد؟!",
+"en": "oh really?!",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "no hyvä sitten",
+"ar": "طيب خلاص",
+"en": "alright then",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "ei mitään kiirettä",
+"ar": "مفيش استعجال",
+"en": "no rush",
+"ex": "",
+"mn": "",
+"deck": "K2 عبارات"
+},
+{
+"fi": "kasvot",
+"ar": "وش",
+"en": "face",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "naama",
+"ar": "وش (عامية)",
+"en": "face (spoken)",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "hiukset",
+"ar": "شعر",
+"en": "hair",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "tukka",
+"ar": "شعر",
+"en": "hair",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "otsa",
+"ar": "جبهة",
+"en": "forehead",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "korva",
+"ar": "ودن",
+"en": "ear",
+"ex": "",
+"mn": "كورفا ودن",
+"deck": "K2 جسم"
+},
+{
+"fi": "silmä",
+"ar": "عين",
+"en": "eye",
+"ex": "",
+"mn": "سلمى عينيها حلوة",
+"deck": "K2 جسم"
+},
+{
+"fi": "poski",
+"ar": "خد",
+"en": "cheek",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "nenä",
+"ar": "مناخير",
+"en": "nose",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "suu",
+"ar": "بق",
+"en": "mouth",
+"ex": "",
+"mn": "سوو، افتح بقك واد مد الصوت",
+"deck": "K2 جسم"
+},
+{
+"fi": "huuli",
+"ar": "شفة",
+"en": "lip (pl. huulet)",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "hammas",
+"ar": "سنة",
+"en": "tooth (pl. hampaat)",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "leuka",
+"ar": "دقن",
+"en": "chin",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "kieli",
+"ar": "لسان / لغة",
+"en": "tongue / language",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "kaula",
+"ar": "رقبة",
+"en": "neck",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "pää",
+"ar": "راس",
+"en": "head",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "hartia",
+"ar": "كتف",
+"en": "shoulder (pl. hartiat)",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "niska",
+"ar": "مؤخرة الرقبة",
+"en": "nape",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "ranne",
+"ar": "رسغ",
+"en": "wrist",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "käsivarsi",
+"ar": "دراع",
+"en": "arm",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "käsi",
+"ar": "إيد",
+"en": "hand",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "sormi",
+"ar": "صباع",
+"en": "finger (pl. sormet)",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "kyynärpää",
+"ar": "كوع",
+"en": "elbow",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "rinta",
+"ar": "صدر",
+"en": "chest",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "selkä",
+"ar": "ضهر",
+"en": "back",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "vatsa",
+"ar": "بطن",
+"en": "stomach",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "maha",
+"ar": "بطن / معدة",
+"en": "tummy",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "takapuoli",
+"ar": "مؤخرة",
+"en": "bottom",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "polvi",
+"ar": "ركبة",
+"en": "knee",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "jalka",
+"ar": "رجل",
+"en": "leg / foot (pl. jalat)",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "nilkka",
+"ar": "كاحل",
+"en": "ankle",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "varvas",
+"ar": "صباع الرجل",
+"en": "toe (pl. varpaat)",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "iho",
+"ar": "جلد",
+"en": "skin",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "luu",
+"ar": "عضم",
+"en": "bone",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "lihas",
+"ar": "عضلة",
+"en": "muscle",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "sydän",
+"ar": "قلب",
+"en": "heart",
+"ex": "",
+"mn": "سودان في قلب أفريقيا ❤️",
+"deck": "K2 جسم"
+},
+{
+"fi": "keuhkot",
+"ar": "رئتين",
+"en": "lungs",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "maksa",
+"ar": "كبد",
+"en": "liver",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "munuaiset",
+"ar": "كلى",
+"en": "kidneys",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "aivot",
+"ar": "مخ",
+"en": "brain",
+"ex": "",
+"mn": "",
+"deck": "K2 جسم"
+},
+{
+"fi": "Apua!",
+"ar": "الحقوني!",
+"en": "Help!",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "ensiapu",
+"ar": "إسعاف أولي",
+"en": "first aid",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "hätänumero 112",
+"ar": "رقم الطوارئ",
+"en": "emergency number",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "ambulanssi",
+"ar": "سيارة إسعاف",
+"en": "ambulance",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "terveyskeskus",
+"ar": "مركز صحي",
+"en": "health centre",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "terveysasema",
+"ar": "مركز صحي",
+"en": "health station",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "sairaala",
+"ar": "مستشفى",
+"en": "hospital",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "neuvola",
+"ar": "مركز رعاية الأم والطفل",
+"en": "child/maternity clinic",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "päivystys",
+"ar": "طوارئ",
+"en": "emergency clinic",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "potilas",
+"ar": "مريض",
+"en": "patient",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "lääkäri",
+"ar": "دكتور",
+"en": "doctor",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "sairaanhoitaja",
+"ar": "ممرض",
+"en": "nurse",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "terveydenhoitaja",
+"ar": "ممرض صحة عامة",
+"en": "public health nurse",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "kätilö",
+"ar": "قابلة",
+"en": "midwife",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "psykologi",
+"ar": "أخصائي نفسي",
+"en": "psychologist",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "vastaanotto",
+"ar": "عيادة / استقبال",
+"en": "appointment / reception",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "ajanvaraus",
+"ar": "حجز موعد",
+"en": "appointment booking",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "varata aika",
+"ar": "يحجز موعد",
+"en": "to book an appointment",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "soittoaika",
+"ar": "وقت الاتصال",
+"en": "phone hours",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "laboratorio",
+"ar": "معمل",
+"en": "laboratory",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "verikoe",
+"ar": "تحليل دم",
+"en": "blood test",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "näyte",
+"ar": "عينة",
+"en": "sample",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "rokotus",
+"ar": "تطعيم",
+"en": "vaccination",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "bakteeri",
+"ar": "بكتيريا",
+"en": "bacterium",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "virus",
+"ar": "فيروس",
+"en": "virus",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "oire",
+"ar": "عرض",
+"en": "symptom",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "sattua",
+"ar": "يوجع (+ MIHIN)",
+"en": "to hurt, to happen",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "tauti",
+"ar": "مرض",
+"en": "disease",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "tulehdus",
+"ar": "التهاب",
+"en": "inflammation",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "korvatulehdus",
+"ar": "التهاب الودن",
+"en": "ear infection",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "vatsatauti",
+"ar": "نزلة معوية",
+"en": "stomach bug",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "oksennus",
+"ar": "ترجيع",
+"en": "vomiting",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "ripuli",
+"ar": "إسهال",
+"en": "diarrhoea",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "allergia",
+"ar": "حساسية",
+"en": "allergy",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "ihottuma",
+"ar": "طفح جلدي",
+"en": "rash",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "verenpaine",
+"ar": "ضغط الدم",
+"en": "blood pressure",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "sydäninfarkti",
+"ar": "جلطة قلب",
+"en": "heart attack",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "sydänkohtaus",
+"ar": "جلطة قلب",
+"en": "heart attack",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "syöpä",
+"ar": "سرطان",
+"en": "cancer",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "mielenterveys",
+"ar": "صحة نفسية",
+"en": "mental health",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "masennus",
+"ar": "اكتئاب",
+"en": "depression",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "ahdistus",
+"ar": "قلق",
+"en": "anxiety",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "työuupumus",
+"ar": "إرهاق شغل",
+"en": "burnout",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "stressi",
+"ar": "ضغط / توتر",
+"en": "stress",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "hoito",
+"ar": "علاج",
+"en": "treatment",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "resepti",
+"ar": "روشتة",
+"en": "prescription",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "lääke",
+"ar": "دوا",
+"en": "medicine",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "lääkekuuri",
+"ar": "كورس دوا",
+"en": "course of medication",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "ottaa lääkettä",
+"ar": "ياخد دوا",
+"en": "to take medicine",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "syödä lääkettä",
+"ar": "ياخد دوا",
+"en": "to take medicine",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "levätä",
+"ar": "يرتاح",
+"en": "to rest",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "lepo",
+"ar": "راحة",
+"en": "rest",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "parantua",
+"ar": "يتعافى (+ sta/stä)",
+"en": "to recover",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "Parane pian!",
+"ar": "ألف سلامة!",
+"en": "Get well soon!",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "Pikaista paranemista!",
+"ar": "الشفاء العاجل!",
+"en": "Speedy recovery!",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "kuume",
+"ar": "حرارة / سخونية",
+"en": "fever",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "kuumemittari",
+"ar": "ترمومتر",
+"en": "thermometer",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "tulikuuma",
+"ar": "سخن زي النار",
+"en": "burning hot",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "kurkku",
+"ar": "زور / حلق",
+"en": "throat",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "turvonnut",
+"ar": "ورمان",
+"en": "swollen",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "labra",
+"ar": "معمل تحاليل",
+"en": "lab",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "lääkärintodistus",
+"ar": "شهادة طبية",
+"en": "doctor's certificate",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "sairausloma",
+"ar": "إجازة مرضية",
+"en": "sick leave",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "sairaus",
+"ar": "مرض",
+"en": "illness",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "kunnossa",
+"ar": "بخير / كويس",
+"en": "in good shape",
+"ex": "",
+"mn": "",
+"deck": "K2 مرض وصحة"
+},
+{
+"fi": "Mikä sinulla on?",
+"ar": "مالك؟ / عندك إيه؟",
+"en": "What's wrong with you?",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "Mikä sulla on?",
+"ar": "مالك؟ (عامية)",
+"en": "What's wrong? (spoken)",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "Oletko kunnossa?",
+"ar": "إنت بخير؟",
+"en": "Are you OK?",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "Ooks sä kunnossa?",
+"ar": "إنت بخير؟ (عامية)",
+"en": "Are you OK? (spoken)",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "Miten sinä voit?",
+"ar": "صحتك عاملة إيه؟",
+"en": "How are you feeling?",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "Miten sä voit?",
+"ar": "صحتك عاملة إيه؟ (عامية)",
+"en": "How are you? (spoken)",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "Mikä hätänä?",
+"ar": "إيه المشكلة؟",
+"en": "What's the matter?",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "flunssa",
+"ar": "برد / إنفلونزا",
+"en": "cold / flu",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "yskä",
+"ar": "كحة",
+"en": "cough",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "nuha",
+"ar": "زكام",
+"en": "runny nose",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "kuumetta",
+"ar": "حرارة",
+"en": "fever (Minulla on kuumetta)",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "pää kipeä",
+"ar": "راسي بتوجعني",
+"en": "headache",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "päänsärky",
+"ar": "صداع",
+"en": "headache",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "kurkku kipeä",
+"ar": "زوري بيوجعني",
+"en": "sore throat",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "selkä kipeä",
+"ar": "ضهري بيوجعني",
+"en": "back pain",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "vatsa kipeä",
+"ar": "بطني بتوجعني",
+"en": "stomach ache",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "hyvä olo",
+"ar": "إحساس كويس",
+"en": "feeling good",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "huono olo",
+"ar": "إحساس وحش",
+"en": "feeling bad",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "paha olo",
+"ar": "إحساس سيئ",
+"en": "feeling awful",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "vilustunut",
+"ar": "واخد برد",
+"en": "has caught a cold",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "hyvässä kunnossa",
+"ar": "في حالة كويسة",
+"en": "in good shape",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "huonossa kunnossa",
+"ar": "في حالة وحشة",
+"en": "in bad shape",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "väsynyt",
+"ar": "تعبان",
+"en": "tired",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "uupunut",
+"ar": "منهك",
+"en": "exhausted",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "ahdistunut",
+"ar": "قلقان",
+"en": "anxious",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "masentunut",
+"ar": "مكتئب",
+"en": "depressed",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "terve",
+"ar": "سليم",
+"en": "healthy",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "sairas",
+"ar": "مريض",
+"en": "sick",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "kipeä",
+"ar": "تعبان / بيوجع",
+"en": "sore, ill",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "kalpea",
+"ar": "شاحب",
+"en": "pale",
+"ex": "",
+"mn": "",
+"deck": "K2 Miten voit"
+},
+{
+"fi": "pitää huolta",
+"ar": "يهتم بـ (+ sta/stä)",
+"en": "to take care of",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "opinnot",
+"ar": "دراسة",
+"en": "studies",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "stressata",
+"ar": "يتوتر / يسبب ضغط",
+"en": "to stress",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "kiireinen",
+"ar": "مشغول",
+"en": "busy",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "yksinäisyys",
+"ar": "وحدة",
+"en": "loneliness",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "aiheuttaa",
+"ar": "يسبب (+ P)",
+"en": "to cause",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "liikkua",
+"ar": "يتحرك",
+"en": "to move",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "säännöllisesti",
+"ar": "بانتظام",
+"en": "regularly",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "liikunta",
+"ar": "رياضة",
+"en": "exercise",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "hyvinvointi",
+"ar": "صحة وراحة",
+"en": "wellbeing",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "aikuinen",
+"ar": "بالغ",
+"en": "adult",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "vähintään",
+"ar": "على الأقل",
+"en": "at least",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "reipas",
+"ar": "نشيط",
+"en": "brisk",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "arki",
+"ar": "أيام العمل",
+"en": "weekdays",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "helposti",
+"ar": "بسهولة",
+"en": "easily",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "hyötyliikunta",
+"ar": "حركة يومية مفيدة",
+"en": "everyday activity",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "taukojumppa",
+"ar": "تمارين الاستراحة",
+"en": "exercise break",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "monipuolisesti",
+"ar": "بتنوع",
+"en": "in a varied way",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "ravinto",
+"ar": "غذاء",
+"en": "nutrition",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "vaikuttaa",
+"ar": "يؤثر على (+ MIHIN)",
+"en": "to affect",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "fyysinen",
+"ar": "جسدي",
+"en": "physical",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "psyykkinen",
+"ar": "نفسي",
+"en": "mental",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "jaksaminen",
+"ar": "قدرة على التحمل",
+"en": "coping, stamina",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "kuulua",
+"ar": "ينتمي (+ MIHIN)",
+"en": "to belong",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "terveellinen",
+"ar": "صحي",
+"en": "healthy",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "ruokavalio",
+"ar": "نظام غذائي",
+"en": "diet",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "täysjyväviljat",
+"ar": "حبوب كاملة",
+"en": "wholegrains",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "tofu",
+"ar": "توفو",
+"en": "tofu",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "pähkinä",
+"ar": "مكسرات",
+"en": "nut",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "rasvainen",
+"ar": "دهني",
+"en": "fatty",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "olla hyväksi",
+"ar": "مفيد",
+"en": "to be good for",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "runsaasti",
+"ar": "بكثرة",
+"en": "plenty",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "riittävästi",
+"ar": "بشكل كافي",
+"en": "enough",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "uni",
+"ar": "نوم",
+"en": "sleep",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "enemmän",
+"ar": "أكتر",
+"en": "more",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "käyttö",
+"ar": "استخدام",
+"en": "use",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "rauhoittua",
+"ar": "يهدأ",
+"en": "to calm down",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "rentoutua",
+"ar": "يسترخي",
+"en": "to relax",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+},
+{
+"fi": "pääasia",
+"ar": "الأهم",
+"en": "the main thing",
+"ex": "",
+"mn": "",
+"deck": "K2 Luetaan"
+}
+]

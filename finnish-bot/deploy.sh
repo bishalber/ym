@@ -18,4 +18,5 @@ deploy tool_save_file.json   FItoolSaveFile01
 deploy chat.json             FIchat0000000001
 deploy daily_lesson.json     FIdaily000000001
 deploy evening_review.json   FIreview00000001
+deploy cards.json            FIcards000000001
 echo "Done. Publishing applies in ~20 s. Open n8n and check the 3 credentials are attached (Telegram, Anthropic, Nextcloud)."

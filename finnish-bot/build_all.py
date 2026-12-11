@@ -23,10 +23,14 @@ CRED_NC = {"httpBasicAuth": {"id": os.environ.get("FI_CRED_NC", "REPLACE_NEXTCLO
 ANTHROPIC_VERSION = os.environ.get("FI_ANTHROPIC_VERSION", "2026-10-21")  # value from the Agent Foundry Playbook
 M_CHAT = os.environ.get("FI_MODEL_CHAT", "claude-opus-5-5")      # tutor + homework + lessons
 M_FAST = os.environ.get("FI_MODEL_FAST", "claude-haiku-5-5")     # not used by default; for bulk jobs
+CARDS_URL = os.environ.get("FI_CARDS_URL", "")      # link to the flashcards page, sent in lessons / reviews and by /cards
+CARDS_TOKEN = os.environ.get("FI_CARDS_TOKEN", "REPLACE_CARDS_TOKEN")  # secret part of the live cards webhook path
 TZ = "Europe/Helsinki"
 
 PROMPT = (SRC / "teacher_prompt.md").read_text(encoding="utf-8").replace(
-    "__FACTS__", (SRC / "facts.md").read_text(encoding="utf-8").strip())
+    "__FACTS__", (SRC / "facts.md").read_text(encoding="utf-8").strip()).replace(
+    "__CARDS__", ("Bishu's interactive flashcards (all saved words, by deck): " + CARDS_URL + "\nSend this link when he types /cards or asks for cards, and once at the end of a lesson that added new words. Do not paste it more often.")
+    if CARDS_URL else "(no flashcards link configured yet; if he asks for cards say the link is not set up)")
 COMMON = (JS / "common.js").read_text(encoding="utf-8")
 
 
@@ -300,7 +304,7 @@ def build_daily():
     code(w, "Check request", js("lesson_check_req.js", __SCHEMA__=json.dumps(LESSON_SCHEMA), __MODEL__=lit(M_CHAT)))
     claude(w, "Claude check")
     w.nodes[-1]["onError"] = "continueRegularOutput"
-    code(w, "Finalize", js("lesson_final.js", __BASE__=lit(NC_BASE)))
+    code(w, "Finalize", js("lesson_final.js", __BASE__=lit(NC_BASE), __CARDS__=lit(CARDS_URL)))
     nc_put(w, "Put vocab", f"{NC_BASE}/vocab.json", "={{ $json.vocabPayload }}")
     nc_put(w, "Put lesson", "={{ $('Finalize').first().json.lessonUrl }}", "={{ $('Finalize').first().json.lessonMd }}", "text/markdown; charset=utf-8")
     code(w, "Split", js("split.js", common=False, __TEXT__="$('Finalize').first().json.msg", __CHAT__=lit(OWNER)))
@@ -312,7 +316,7 @@ def build_daily():
     r = WF("FIreview00000001", "Finnish - 30 Evening review (19:00)")
     r.add("Every day 19:00", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "cronExpression", "expression": "0 19 * * *"}]}})
     nc_get(r, "Get vocab", "vocab.json")
-    code(r, "Build review", js("review_build.js", __BASE__=lit(NC_BASE)))
+    code(r, "Build review", js("review_build.js", __BASE__=lit(NC_BASE), __CARDS__=lit(CARDS_URL)))
     nc_put(r, "Put review", "={{ $('Build review').first().json.reviewUrl }}", "={{ $('Build review').first().json.reviewMd }}", "text/markdown; charset=utf-8")
     code(r, "Split", js("split.js", common=False, __TEXT__="$('Build review').first().json.msg", __CHAT__=lit(OWNER)))
     tg_send(r, "Send review")
@@ -320,75 +324,28 @@ def build_daily():
     r.dump("evening_review.json")
 
 
+# ------------------------------------------------------------------ live flashcards page (GET webhook -> vocab.json -> HTML)
+def build_cards_page():
+    w = WF("FIcards000000001", "Finnish - 40 Cards page (live)")
+    w.add("Cards page", "n8n-nodes-base.webhook", 2, {"httpMethod": "GET", "path": "fi-cards-" + CARDS_TOKEN, "responseMode": "responseNode", "options": {}},
+          webhookId=str(uuid.uuid5(uuid.NAMESPACE_URL, "FIcards-webhook")))
+    nc_get(w, "Get vocab", "vocab.json")
+    code(w, "Build page", js("cards_page.js", __TPL__=lit((SRC / "cards_tpl.html").read_text(encoding="utf-8"))))
+    w.add("Respond", "n8n-nodes-base.respondToWebhook", 1.1, {"respondWith": "text", "responseBody": "={{ $json.html }}", "options": {
+        "responseCode": 200, "responseHeaders": {"entries": [{"name": "Content-Type", "value": "text/html; charset=utf-8"}]}}})
+    w.chain("Cards page", "Get vocab", "Build page", "Respond")
+    w.dump("cards.json")
+
+
 # ------------------------------------------------------------------ nextcloud seed files
 def build_seed():
-    nums = [("yksi", "واحد", "one"), ("kaksi", "اتنين", "two"), ("kolme", "تلاتة", "three"), ("neljä", "أربعة", "four"),
-            ("viisi", "خمسة", "five"), ("kuusi", "ستة", "six"), ("seitsemän", "سبعة", "seven"), ("kahdeksan", "تمانية", "eight"),
-            ("yhdeksän", "تسعة", "nine"), ("kymmenen", "عشرة", "ten"), ("yksitoista", "احداشر", "eleven"), ("kaksitoista", "اتناشر", "twelve"),
-            ("kello", "الساعة", "clock, o'clock"), ("yli", "بعد (الساعة)", "past (minutes after the hour)"),
-            ("vaille", "قبل / ناقص", "to (minutes before the hour)"), ("puoli", "نص", "half")]
-    ex = {"kello": "Kello on kolme.", "yli": "Kello on viisi yli kolme.", "vaille": "Kello on viittä vaille neljä.", "puoli": "Kello on puoli neljä."}
-    words = {k: {"fi": k, "ar": ar, "en": en, "example": ex.get(k, ""), "mnemonic": "", "chapter": "time (lesson 2026-11-20)",
-                 "box": 1, "due": "2026-11-28", "added": "2026-11-27", "lapses": 0, "seen": 0} for k, ar, en in nums}
-    # words studied with the teacher on 2026-12-07 .. 2026-12-11 (textbook pages Bishu photographed in class)
-    K1, K1G, K1H, K2 = "kappale 1 sanasto (Matkalla)", "kappale 1 kielioppi", "kappale 1 dialogi/harjoitukset", "kappale 2 sanasto"
-    book = [
-        ("lähteä matkalle", "يبدأ رحلة", "to set off on a trip", "Laiva lähtee Tallinnaan.", K1),
-        ("olla matkalla", "في رحلة / في الطريق", "to be on a trip", "", K1),
-        ("saapua", "يوصل (إلى)", "to arrive (+ MIHIN)", "Laiva saapuu Tallinnaan.", K1),
-        ("olla perillä", "وصل / في الوجهة", "to have arrived", "", K1),
-        ("päästä", "يقدر يوصل / يوصل لـ", "to get to (+ MIHIN)", "Miten he pääsevät satamasta asunnolle?", K1),
-        ("matkalippu", "تذكرة سفر", "travel ticket", "", K1), ("meno-paluu", "ذهاب وعودة", "return trip", "", K1),
-        ("vaihto", "تغيير المواصلة", "change / transfer", "", K1), ("paikkavaraus", "حجز مقعد", "seat reservation", "", K1),
-        ("varata", "يحجز", "to book", "Pedro varaa laivaliput.", K1), ("perua varaus", "يلغي الحجز", "to cancel a booking", "", K1),
-        ("peruttu", "ملغي", "cancelled", "", K1), ("passi", "جواز سفر", "passport", "", K1), ("viisumi", "فيزا", "visa", "", K1),
-        ("matkavakuutus", "تأمين سفر", "travel insurance", "", K1), ("tulli", "جمارك", "customs", "", K1),
-        ("matkailu", "سياحة", "tourism", "", K1), ("turisti", "سائح", "tourist", "", K1), ("opas", "مرشد سياحي", "guide", "", K1),
-        ("nähtävyys", "معلم سياحي", "sight, attraction", "", K1), ("kiertoajelu", "جولة سياحية", "sightseeing tour", "", K1),
-        ("retki", "رحلة قصيرة", "excursion", "", K1), ("raide", "مسار / خط القطار", "track", "", K1),
-        ("laituri", "رصيف القطار", "platform", "", K1), ("vaunu", "عربة قطار", "carriage", "", K1), ("hytti", "كابينة", "cabin", "", K1),
-        ("makuuhytti", "كابينة نوم", "sleeper cabin", "", K1), ("pääteasema", "المحطة الأخيرة", "terminus", "", K1),
-        ("lento", "رحلة طيران", "flight", "", K1), ("lentolippu", "تذكرة طيران", "flight ticket", "", K1),
-        ("käsimatkatavara", "شنطة اليد", "hand luggage", "", K1), ("turvatarkastus", "تفتيش أمني", "security check", "", K1),
-        ("lähtöportti", "بوابة المغادرة", "departure gate", "", K1), ("laskeutua", "يهبط", "to land", "", K1),
-        ("terminaali", "صالة / محطة", "terminal", "", K1), ("kansi", "سطح السفينة", "deck", "", K1),
-        ("kauas", "لـ مكان بعيد", "(to) far", "", K1), ("kaukana", "بعيد", "far away", "", K1), ("kaukaa", "من بعيد", "from far", "", K1),
-        ("lähelle", "لـ مكان قريب", "(to) near", "", K1), ("lähellä", "قريب", "nearby", "", K1), ("läheltä", "من قريب", "from nearby", "", K1),
-        ("majoitus", "سكن / إقامة", "accommodation", "", K1H), ("vuokrata", "يأجّر", "to rent", "Voit vuokrata auton.", K1H),
-        ("ratikka", "ترام", "tram", "", K1H), ("aikataulu", "جدول مواعيد", "timetable", "", K1H),
-        ("ehtiä", "يلحق", "to make it in time", "", K1H), ("satama", "ميناء", "harbour", "", K1H),
-        ("avaimet", "مفاتيح", "keys", "", K1H), ("tarvita", "يحتاج", "to need", "", K1H),
-        ("yöpyä", "يبات", "to stay overnight", "Missä he aikovat yöpyä Tallinnassa?", K1H),
-        ("aikoa", "ينوي", "to intend", "", K1H), ("työkaveri", "زميل شغل", "colleague", "", K1H),
-        ("mihin aikaan", "الساعة كام", "at what time", "Mihin aikaan laiva lähtee?", K1H),
-        ("kallis", "غالي", "expensive", "Pedro kävi lounaalla kalliissa ravintolassa. (kallis - kallista - kallii-)", K1G),
-        ("puhelin", "تليفون", "phone", "Odota hetki, olen puhelimessa! (puhelin - puhelinta - puhelime-)", K1G),
-        ("kokous", "اجتماع", "meeting", "(kokous - kokousta - kokoukse-)", K1G), ("hotelli", "فندق", "hotel", "(hotelli - hotellia - hotelli-)", K1G),
-        ("kieli", "لغة", "language", "(kieli - kieltä - kiele-)", K1G), ("järvi", "بحيرة", "lake", "(järvi - järveä - järve-)", K1G),
-        ("uusi", "جديد", "new", "(uusi - uutta - uude-)", K1G), ("suomalainen", "فنلندي", "Finn / Finnish", "(suomalainen - suomalaista - suomalaise-)", K1G),
-        ("huone", "غرفة", "room", "(huone - huonetta - huonee-)", K1G), ("tyttö", "بنت", "girl", "", K1G), ("koulu", "مدرسة", "school", "", K1G),
-        ("ihana", "جميل / رائع", "lovely, wonderful", "", K1G), ("kuu", "قمر / شهر", "moon / month", "", K1G),
-        ("varmasti", "أكيد", "surely", "Hannalla oli varmasti kuumetta.", K2), ("lopulta", "في النهاية", "finally", "Lopulta hän löysi sen.", K2),
-        ("tosiaan", "فعلاً", "indeed", "Kurkku on tosiaan turvonnut.", K2), ("saman tien", "على طول / فوراً", "right away (= heti)", "Voit mennä labraan saman tien.", K2),
-        ("varten", "علشان / لأجل (+ partitive)", "for (P + varten)", "Tässä on lääkärintodistus sairauslomaa varten.", K2),
-        ("vuoksi", "بسبب (+ genitive)", "because of (G + vuoksi)", "Olen poissa töistä sairauden vuoksi.", K2),
-        ("taas", "تاني / مرة تانية", "again", "Tuon todistuksen sitten kun olen taas kunnossa.", K2),
-        ("kuume", "حرارة / سخونية", "fever", "", K2), ("kuumemittari", "ترمومتر", "thermometer", "", K2), ("tulikuuma", "سخن زي النار", "burning hot", "", K2),
-        ("kurkku", "زور / حلق", "throat", "", K2), ("turvonnut", "ورمان", "swollen", "", K2), ("labra", "معمل تحاليل", "lab", "", K2),
-        ("lääkärintodistus", "شهادة طبية", "doctor's certificate", "", K2), ("sairausloma", "إجازة مرضية", "sick leave", "", K2),
-        ("sairaus", "مرض", "illness", "", K2), ("kunnossa", "بخير / كويس", "in good shape", "", K2),
-        ("otsa", "جبهة", "forehead", "", K2), ("silmä", "عين", "eye", "", K2), ("suu", "بق", "mouth", "", K2), ("huuli", "شفة", "lip", "", K2),
-        ("sormi", "صباع", "finger", "", K2), ("käsi", "إيد", "hand / arm", "", K2), ("kyynärpää", "كوع", "elbow", "", K2),
-        ("varvas", "صباع الرجل", "toe", "", K2), ("nilkka", "كاحل", "ankle", "", K2), ("iho", "جلد", "skin", "", K2),
-        ("luu", "عضم", "bone", "", K2), ("maksa", "كبد", "liver", "", K2),
-        ("tässä on...", "هنا / اتفضل...", "here is...", "", K2), ("onks sulla hetki aikaa?", "عندك لحظة؟ (عامية)", "do you have a moment? (spoken)", "", K2),
-        ("tuota...", "يعني... / امم...", "well... (filler, spoken)", "", K2), ("voi ei", "يا نهار! / أوه لا", "oh no", "", K2),
-        ("eiku", "لا بل... / لا قصدي", "no I mean... (spoken for 'ei vaan')", "", K2), ("ai?!", "بجد؟!", "oh really?!", "", K2),
-        ("no hyvä sitten", "طيب خلاص", "alright then", "", K2), ("ei mitään kiirettä", "مفيش استعجال", "no rush", "", K2),
-    ]
-    for fi, ar, en, exm, ch in book:
-        words[fi] = {"fi": fi, "ar": ar, "en": en, "example": exm, "mnemonic": "", "chapter": ch,
-                     "box": 1, "due": "2026-12-12", "added": "2026-12-11", "lapses": 0, "seen": 0}
+    # every word studied with the teacher (src/words.json); deck label = chapter field, also used by the flashcards page
+    words = {}
+    for w in json.loads((SRC / "words.json").read_text(encoding="utf-8")):
+        time_deck = w["deck"] == "الساعة"
+        words[w["fi"].lower()] = {"fi": w["fi"], "ar": w["ar"], "en": w["en"], "example": w["ex"], "mnemonic": w["mn"], "chapter": w["deck"],
+                                  "box": 1, "due": "2026-11-28" if time_deck else "2026-12-12", "added": "2026-11-27" if time_deck else "2026-12-11",
+                                  "lapses": 0, "seen": 0}
     (NCDIR / "vocab.json").write_text(json.dumps({"words": words}, ensure_ascii=False, indent=1), encoding="utf-8")
     (NCDIR / "notes.json").write_text(json.dumps({"notes": [
         {"date": "2026-11-27", "text": "Wants memorization techniques, real-life drills and YKI practice; Egyptian Arabic explanations; short answers; one question at a time."},
@@ -404,3 +361,4 @@ if __name__ == "__main__":
     build_seed()
     build_chat()
     build_daily()
+    build_cards_page()

@@ -13,6 +13,15 @@ everything generated from code (`build_all.py`), state kept in your Nextcloud.
 | Photo with caption `sanasto kpl 3` | Reads the vocabulary page and saves the words (Arabic + English + mnemonic) to `vocab.json`. |
 | Your reply after a photo | The explanation of the last photo is saved to `meta/last-page.md` and added to the next prompt, so your text answer is graded even though the photo is not in the chat memory. |
 
+## Flashcards (Kortit)
+All saved words as interactive cards (decks = the `chapter` of each word; tap to flip, known / not yet, Finnish<->Arabic direction, speech).
+The bot sends the link in the 07:30 lesson, the 19:00 review and on `/cards` (set `FI_CARDS_URL` in `env.local.sh`).
+Two ways to keep it current:
+- **Live (n8n)**: workflow `Finnish - 40 Cards page` = GET webhook `.../webhook/fi-cards-<FI_CARDS_TOKEN>` -> reads `vocab.json` -> returns the page, so every word the bot saves shows up at once.
+  Put that URL in `FI_CARDS_URL`. NOT verified in a live n8n: n8n may sandbox HTML webhook responses (then localStorage progress is not kept; `N8N_INSECURE_DISABLE_WEBHOOK_IFRAME_SANDBOX=true` lifts it).
+- **Static (Claude artifact)**: `./nextcloud_pull.sh && python3 build_cards.py` builds `build/kortit.html` from the live vocab; ask Claude to republish it to the same artifact link.
+Card progress is stored in the browser of the device (keyed by word), so rebuilding keeps it.
+
 ## Same environment as Claude Code / other tutors
 One source of truth in Nextcloud `FinnishBot/`: `meta/progress-notes.md` is read on **every** message, together with `notes.json`,
 `vocab.json` and `meta/last-page.md`. To continue in another tutor session: `./nextcloud_pull.sh` (downloads the live state to

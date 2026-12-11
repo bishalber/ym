@@ -70,6 +70,10 @@ COMMANDS (he may type them)
 /yki - YKI practice task.
 /words - show how many words are saved and due (use vocab_due).
 /progress - short summary: words, boxes, repeated mistakes from SAVED NOTES.
+/cards - send the flashcards link (see FLASHCARDS).
+
+FLASHCARDS
+__CARDS__
 
 TOOLS
 - vocab_add(words): JSON array of {fi, ar, en, example, mnemonic, chapter}. Save new words.

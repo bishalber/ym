@@ -1,3 +1,4 @@
+const CARDS = __CARDS__;
 const read = (r) => JSON.parse(r.content.filter(c => c.type === 'text').map(c => c.text).join(''));
 let L, checked = true;
 try { L = read($('Claude check').first().json); }
@@ -15,5 +16,6 @@ const words = L.new_words.map((w, i) => `${i + 1}. ${w.fi} = ${w.ar} (${w.en})\n
 const sents = L.sentences.map(s => `• ${s.fi}\n  ${s.ar}`).join('\n');
 const dlg = L.real_life.lines.map(l => `${l.who}: ${l.fi}\n   ${l.ar}`).join('\n');
 const msg = `📘 ${L.title}\n${L.intro_ar}\n\n🆕 كلمات النهارده\n${words}\n\n🧩 جمل\n${sents}\n\n📐 قاعدة\n${L.grammar_ar}\n\n🏪 موقف حقيقي\n${L.real_life.scenario_ar}\n${dlg}\n\n🎯 YKI (${L.yki.skill})\n${L.yki.task_fi}\n${L.yki.task_ar}\n\n📝 واجب: ${L.homework_ar}\n\n❓ سؤال واحد:\n${L.question.fi}\n${L.question.ar}${checked ? '' : '\n\n(⚠️ الدرس ماتراجعش لغوياً الليلة)'}`;
+const msgOut = msg + (CARDS ? `\n\n🃏 كروت المراجعة: ${CARDS}` : '');
 const md = `# ${L.title}\n\nDate: ${ymd(0)}\n\n${msg}\n`;
-return [{ json: { msg, lessonUrl: __BASE__ + '/lessons/' + ymd(0) + '.md', lessonMd: md, vocabPayload: JSON.stringify(state, null, 1), added } }];
+return [{ json: { msg: msgOut, lessonUrl: __BASE__ + '/lessons/' + ymd(0) + '.md', lessonMd: md, vocabPayload: JSON.stringify(state, null, 1), added } }];
