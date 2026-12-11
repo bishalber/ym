@@ -208,17 +208,18 @@ def build_chat():
         "conditions": [{"id": str(uuid.uuid5(uuid.NAMESPACE_URL, "owner")), "leftValue": "={{ String($json.message.chat.id) }}",
                         "rightValue": OWNER, "operator": {"type": "string", "operation": "equals"}}], "combinator": "and"}, "options": {}})
     tg_typing(w)
-    for n, p in [("Get notes", "notes.json"), ("Get vocab", "vocab.json")]:
+    for n, p in [("Get notes", "notes.json"), ("Get vocab", "vocab.json"),
+                 ("Get progress", "meta/progress-notes.md"), ("Get last page", "meta/last-page.md")]:
         nc_get(w, n, p)
     nc_get(w, "Get lesson", "=" + "{{ '" + NC_BASE + "/lessons/' + $now.setZone('" + TZ + "').toFormat('yyyy-LL-dd') + '.md' }}")
     nc_get(w, "Get review", "=" + "{{ '" + NC_BASE + "/lessons/' + $now.setZone('" + TZ + "').toFormat('yyyy-LL-dd') + '-review.md' }}")
     code(w, "Build prompt", js("chat_build.js", __PROMPT__=lit(PROMPT)))
     w.chain("Telegram Trigger", "Owner only")
     w.link("Owner only", "Typing", 0)
-    w.chain("Typing", "Get notes", "Get vocab", "Get lesson", "Get review", "Build prompt")
+    w.chain("Typing", "Get notes", "Get vocab", "Get progress", "Get last page", "Get lesson", "Get review", "Build prompt")
 
     tm = "$('Telegram Trigger').first().json.message"
-    if_bool(w, "Is photo?", "={{ !!" + tm + ".photo }}")
+    if_bool(w, "Is photo?", "={{ !!" + tm + ".photo || (!!" + tm + ".document && /^image\\//.test(" + tm + ".document.mime_type || '')) }}")
     if_bool(w, "Is vocab page?", "={{ /^\\s*(sanasto|vocab|vocabulary|كلمات|مفردات)/i.test(" + tm + ".caption || '') }}")
     if_bool(w, "Has text?", "={{ !!" + tm + ".text }}")
     w.link("Build prompt", "Is photo?")
@@ -226,7 +227,7 @@ def build_chat():
     # --- vocab-page ingest branch (photo with caption 'sanasto ...')
     w.link("Is photo?", "Is vocab page?", 0)
     getfile = lambda n: w.add(n, "n8n-nodes-base.telegram", 1.2, {
-        "resource": "file", "operation": "get", "download": True, "fileId": "={{ " + tm + ".photo.slice(-1)[0].file_id }}"}, cred=CRED_TG)
+        "resource": "file", "operation": "get", "download": True, "fileId": "={{ " + tm + ".photo ? " + tm + ".photo.slice(-1)[0].file_id : " + tm + ".document.file_id }}"}, cred=CRED_TG)
     getfile("Get page photo")
     code(w, "Ingest request", js("ingest_req.js", __MODEL__=lit(M_CHAT), __SCHEMA__=json.dumps(INGEST_SCHEMA)))
     claude(w, "Claude ingest")
@@ -238,17 +239,18 @@ def build_chat():
     tg_send(w, "Send (ingest)")
     w.chain("Put vocab", "Split (ingest)", "Send (ingest)")
 
-    # --- homework branch
-    getfile("Get homework photo")
-    code(w, "Homework request", js("hw_req.js", __MODEL__=lit(M_CHAT)))
-    claude(w, "Claude homework")
-    code(w, "HW extract", js("hw_extract.js"))
+    # --- study-page / homework branch (default for every photo without a 'sanasto' caption)
+    getfile("Get page photo (study)")
+    code(w, "Page request", js("page_req.js", __MODEL__=lit(M_CHAT)))
+    claude(w, "Claude page")
+    code(w, "Page extract", js("page_extract.js"))
     nc_put(w, "Put notes", f"{NC_BASE}/notes.json", "={{ $json.payload }}")
-    w.link("Is vocab page?", "Get homework photo", 1)
-    w.chain("Get homework photo", "Homework request", "Claude homework", "HW extract", "Put notes")
-    code(w, "Split (homework)", js("split.js", common=False, __TEXT__="$('HW extract').first().json.reply", __CHAT__=tm + ".chat.id"))
-    tg_send(w, "Send (homework)")
-    w.chain("Put notes", "Split (homework)", "Send (homework)")
+    nc_put(w, "Put last page", f"{NC_BASE}/meta/last-page.md", "={{ $('Page extract').first().json.lastPage }}", "text/markdown; charset=utf-8")
+    w.link("Is vocab page?", "Get page photo (study)", 1)
+    w.chain("Get page photo (study)", "Page request", "Claude page", "Page extract", "Put notes", "Put last page")
+    code(w, "Split (page)", js("split.js", common=False, __TEXT__="$('Page extract').first().json.reply", __CHAT__=tm + ".chat.id"))
+    tg_send(w, "Send (page)")
+    w.chain("Put last page", "Split (page)", "Send (page)")
 
     # --- text branch -> agent
     w.link("Is photo?", "Has text?", 1)
@@ -278,7 +280,7 @@ def build_chat():
     # --- unsupported message types (voice, sticker...)
     w.add("Unsupported", "n8n-nodes-base.telegram", 1.2, {
         "resource": "message", "operation": "sendMessage", "chatId": "={{ " + tm + ".chat.id }}",
-        "text": "أنا بقرا نص وصور بس دلوقتي. اكتب أو استخدم الإملاء الصوتي 🎤 (voice dictation) وابعت النص.",
+        "text": "أنا بقرا نص وصور بس دلوقتي (الصور العادية أو ملف صورة). اكتب أو استخدم الإملاء الصوتي 🎤 (voice dictation) وابعت النص.",
         "additionalFields": {"appendAttribution": False}}, cred=CRED_TG)
     w.link("Has text?", "Unsupported", 1)
     # layout: spread vertically so the canvas is readable
@@ -328,10 +330,72 @@ def build_seed():
     ex = {"kello": "Kello on kolme.", "yli": "Kello on viisi yli kolme.", "vaille": "Kello on viittä vaille neljä.", "puoli": "Kello on puoli neljä."}
     words = {k: {"fi": k, "ar": ar, "en": en, "example": ex.get(k, ""), "mnemonic": "", "chapter": "time (lesson 2026-11-20)",
                  "box": 1, "due": "2026-11-28", "added": "2026-11-27", "lapses": 0, "seen": 0} for k, ar, en in nums}
+    # words studied with the teacher on 2026-12-07 .. 2026-12-11 (textbook pages Bishu photographed in class)
+    K1, K1G, K1H, K2 = "kappale 1 sanasto (Matkalla)", "kappale 1 kielioppi", "kappale 1 dialogi/harjoitukset", "kappale 2 sanasto"
+    book = [
+        ("lähteä matkalle", "يبدأ رحلة", "to set off on a trip", "Laiva lähtee Tallinnaan.", K1),
+        ("olla matkalla", "في رحلة / في الطريق", "to be on a trip", "", K1),
+        ("saapua", "يوصل (إلى)", "to arrive (+ MIHIN)", "Laiva saapuu Tallinnaan.", K1),
+        ("olla perillä", "وصل / في الوجهة", "to have arrived", "", K1),
+        ("päästä", "يقدر يوصل / يوصل لـ", "to get to (+ MIHIN)", "Miten he pääsevät satamasta asunnolle?", K1),
+        ("matkalippu", "تذكرة سفر", "travel ticket", "", K1), ("meno-paluu", "ذهاب وعودة", "return trip", "", K1),
+        ("vaihto", "تغيير المواصلة", "change / transfer", "", K1), ("paikkavaraus", "حجز مقعد", "seat reservation", "", K1),
+        ("varata", "يحجز", "to book", "Pedro varaa laivaliput.", K1), ("perua varaus", "يلغي الحجز", "to cancel a booking", "", K1),
+        ("peruttu", "ملغي", "cancelled", "", K1), ("passi", "جواز سفر", "passport", "", K1), ("viisumi", "فيزا", "visa", "", K1),
+        ("matkavakuutus", "تأمين سفر", "travel insurance", "", K1), ("tulli", "جمارك", "customs", "", K1),
+        ("matkailu", "سياحة", "tourism", "", K1), ("turisti", "سائح", "tourist", "", K1), ("opas", "مرشد سياحي", "guide", "", K1),
+        ("nähtävyys", "معلم سياحي", "sight, attraction", "", K1), ("kiertoajelu", "جولة سياحية", "sightseeing tour", "", K1),
+        ("retki", "رحلة قصيرة", "excursion", "", K1), ("raide", "مسار / خط القطار", "track", "", K1),
+        ("laituri", "رصيف القطار", "platform", "", K1), ("vaunu", "عربة قطار", "carriage", "", K1), ("hytti", "كابينة", "cabin", "", K1),
+        ("makuuhytti", "كابينة نوم", "sleeper cabin", "", K1), ("pääteasema", "المحطة الأخيرة", "terminus", "", K1),
+        ("lento", "رحلة طيران", "flight", "", K1), ("lentolippu", "تذكرة طيران", "flight ticket", "", K1),
+        ("käsimatkatavara", "شنطة اليد", "hand luggage", "", K1), ("turvatarkastus", "تفتيش أمني", "security check", "", K1),
+        ("lähtöportti", "بوابة المغادرة", "departure gate", "", K1), ("laskeutua", "يهبط", "to land", "", K1),
+        ("terminaali", "صالة / محطة", "terminal", "", K1), ("kansi", "سطح السفينة", "deck", "", K1),
+        ("kauas", "لـ مكان بعيد", "(to) far", "", K1), ("kaukana", "بعيد", "far away", "", K1), ("kaukaa", "من بعيد", "from far", "", K1),
+        ("lähelle", "لـ مكان قريب", "(to) near", "", K1), ("lähellä", "قريب", "nearby", "", K1), ("läheltä", "من قريب", "from nearby", "", K1),
+        ("majoitus", "سكن / إقامة", "accommodation", "", K1H), ("vuokrata", "يأجّر", "to rent", "Voit vuokrata auton.", K1H),
+        ("ratikka", "ترام", "tram", "", K1H), ("aikataulu", "جدول مواعيد", "timetable", "", K1H),
+        ("ehtiä", "يلحق", "to make it in time", "", K1H), ("satama", "ميناء", "harbour", "", K1H),
+        ("avaimet", "مفاتيح", "keys", "", K1H), ("tarvita", "يحتاج", "to need", "", K1H),
+        ("yöpyä", "يبات", "to stay overnight", "Missä he aikovat yöpyä Tallinnassa?", K1H),
+        ("aikoa", "ينوي", "to intend", "", K1H), ("työkaveri", "زميل شغل", "colleague", "", K1H),
+        ("mihin aikaan", "الساعة كام", "at what time", "Mihin aikaan laiva lähtee?", K1H),
+        ("kallis", "غالي", "expensive", "Pedro kävi lounaalla kalliissa ravintolassa. (kallis - kallista - kallii-)", K1G),
+        ("puhelin", "تليفون", "phone", "Odota hetki, olen puhelimessa! (puhelin - puhelinta - puhelime-)", K1G),
+        ("kokous", "اجتماع", "meeting", "(kokous - kokousta - kokoukse-)", K1G), ("hotelli", "فندق", "hotel", "(hotelli - hotellia - hotelli-)", K1G),
+        ("kieli", "لغة", "language", "(kieli - kieltä - kiele-)", K1G), ("järvi", "بحيرة", "lake", "(järvi - järveä - järve-)", K1G),
+        ("uusi", "جديد", "new", "(uusi - uutta - uude-)", K1G), ("suomalainen", "فنلندي", "Finn / Finnish", "(suomalainen - suomalaista - suomalaise-)", K1G),
+        ("huone", "غرفة", "room", "(huone - huonetta - huonee-)", K1G), ("tyttö", "بنت", "girl", "", K1G), ("koulu", "مدرسة", "school", "", K1G),
+        ("ihana", "جميل / رائع", "lovely, wonderful", "", K1G), ("kuu", "قمر / شهر", "moon / month", "", K1G),
+        ("varmasti", "أكيد", "surely", "Hannalla oli varmasti kuumetta.", K2), ("lopulta", "في النهاية", "finally", "Lopulta hän löysi sen.", K2),
+        ("tosiaan", "فعلاً", "indeed", "Kurkku on tosiaan turvonnut.", K2), ("saman tien", "على طول / فوراً", "right away (= heti)", "Voit mennä labraan saman tien.", K2),
+        ("varten", "علشان / لأجل (+ partitive)", "for (P + varten)", "Tässä on lääkärintodistus sairauslomaa varten.", K2),
+        ("vuoksi", "بسبب (+ genitive)", "because of (G + vuoksi)", "Olen poissa töistä sairauden vuoksi.", K2),
+        ("taas", "تاني / مرة تانية", "again", "Tuon todistuksen sitten kun olen taas kunnossa.", K2),
+        ("kuume", "حرارة / سخونية", "fever", "", K2), ("kuumemittari", "ترمومتر", "thermometer", "", K2), ("tulikuuma", "سخن زي النار", "burning hot", "", K2),
+        ("kurkku", "زور / حلق", "throat", "", K2), ("turvonnut", "ورمان", "swollen", "", K2), ("labra", "معمل تحاليل", "lab", "", K2),
+        ("lääkärintodistus", "شهادة طبية", "doctor's certificate", "", K2), ("sairausloma", "إجازة مرضية", "sick leave", "", K2),
+        ("sairaus", "مرض", "illness", "", K2), ("kunnossa", "بخير / كويس", "in good shape", "", K2),
+        ("otsa", "جبهة", "forehead", "", K2), ("silmä", "عين", "eye", "", K2), ("suu", "بق", "mouth", "", K2), ("huuli", "شفة", "lip", "", K2),
+        ("sormi", "صباع", "finger", "", K2), ("käsi", "إيد", "hand / arm", "", K2), ("kyynärpää", "كوع", "elbow", "", K2),
+        ("varvas", "صباع الرجل", "toe", "", K2), ("nilkka", "كاحل", "ankle", "", K2), ("iho", "جلد", "skin", "", K2),
+        ("luu", "عضم", "bone", "", K2), ("maksa", "كبد", "liver", "", K2),
+        ("tässä on...", "هنا / اتفضل...", "here is...", "", K2), ("onks sulla hetki aikaa?", "عندك لحظة؟ (عامية)", "do you have a moment? (spoken)", "", K2),
+        ("tuota...", "يعني... / امم...", "well... (filler, spoken)", "", K2), ("voi ei", "يا نهار! / أوه لا", "oh no", "", K2),
+        ("eiku", "لا بل... / لا قصدي", "no I mean... (spoken for 'ei vaan')", "", K2), ("ai?!", "بجد؟!", "oh really?!", "", K2),
+        ("no hyvä sitten", "طيب خلاص", "alright then", "", K2), ("ei mitään kiirettä", "مفيش استعجال", "no rush", "", K2),
+    ]
+    for fi, ar, en, exm, ch in book:
+        words[fi] = {"fi": fi, "ar": ar, "en": en, "example": exm, "mnemonic": "", "chapter": ch,
+                     "box": 1, "due": "2026-12-12", "added": "2026-12-11", "lapses": 0, "seen": 0}
     (NCDIR / "vocab.json").write_text(json.dumps({"words": words}, ensure_ascii=False, indent=1), encoding="utf-8")
     (NCDIR / "notes.json").write_text(json.dumps({"notes": [
-        {"date": "2026-11-27", "text": "Position: Suomen Mestari 1, kappale 3-4. Covered telling the time; his answer to 'kello on viisi' is still pending."},
-        {"date": "2026-11-27", "text": "Wants memorization techniques, real-life drills and YKI practice; Egyptian Arabic explanations; short answers; one question at a time."}]},
+        {"date": "2026-11-27", "text": "Wants memorization techniques, real-life drills and YKI practice; Egyptian Arabic explanations; short answers; one question at a time."},
+        {"date": "2026-12-11", "text": "Position: Suomen Mestari 1 kappale 1 done in class (Viikonloppureissu, Matkalla vocabulary, Harjoitus 1/2/4/7, word types as/äs/is and in); now starting kappale 2 (health: Pikkusanat, Fraasit, Ruumiinosat). See meta/progress-notes.md."},
+        {"date": "2026-12-11", "text": "Repeated mistake: matching the question word to the answer type (Milloin = time, Missä = place -ssa, Mihin = -an/-iin, Millä = -lla/vehicle, Mitä = partitive); spelling of Eilen, kuuntelin, kesti."},
+        {"date": "2026-12-11", "text": "Unanswered warm-ups: 'Olen huonee...' (huoneessa), 'Laiva lähtee Tallinna...' (Tallinnasta), Harjoitus 7 no. 3 (opas), Olen poissa töistä kuumeen vuoksi."},
+        {"date": "2026-12-11", "text": "Photos of textbook pages are how he studies; explain them like a class teacher (translate the task, vocabulary, rule, one question) and never give exercise answers before he tries."}]},
         ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote nextcloud/vocab.json, notes.json")
 

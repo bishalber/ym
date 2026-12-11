@@ -9,8 +9,16 @@ everything generated from code (`build_all.py`), state kept in your Nextcloud.
 | 07:30 daily | Generates a lesson (5 new words + mnemonics, 4 sentences, grammar tip, real-life dialogue, one YKI task, ONE question), proof-reads it with a second Claude pass, sends it to Telegram, saves `lessons/DATE.md`, adds the words to the spaced-repetition list. Weekday rotation: grammar / real life / YKI speaking / YKI reading+writing / sentence building / listening-style dictation / light review. |
 | 19:00 daily | Evening review: picks due words (Leitner boxes 1-5 = 1, 2, 4, 8, 16 days), asks the first one. |
 | Any time | Chat with the teacher (Egyptian Arabic, one question at a time, praise only when correct). Commands: `/today /review /drill /yki /words /progress`. |
-| Photo of homework | Reads it, answers `written -> correct -> ✔/❌ reason`, saves repeated mistakes to `notes.json`. |
-| Photo with caption `sanasto kpl 3` | Reads the Suomen Mestari vocabulary page, adds the words (Arabic + English + mnemonic) to `vocab.json`. |
+| Any photo (or image sent as a file) | **Study-page mode**: decides what it is and teaches it like a class teacher. Handwritten answers -> `written -> correct -> ✔/❌`; vocabulary page -> words with meanings; grammar / dialogue / exercise -> translated task, new words, rule with examples, never the exercise answers unless asked. Ends with ONE question. Repeated mistakes go to `notes.json`. |
+| Photo with caption `sanasto kpl 3` | Reads the vocabulary page and saves the words (Arabic + English + mnemonic) to `vocab.json`. |
+| Your reply after a photo | The explanation of the last photo is saved to `meta/last-page.md` and added to the next prompt, so your text answer is graded even though the photo is not in the chat memory. |
+
+## Same environment as Claude Code / other tutors
+One source of truth in Nextcloud `FinnishBot/`: `meta/progress-notes.md` is read on **every** message, together with `notes.json`,
+`vocab.json` and `meta/last-page.md`. To continue in another tutor session: `./nextcloud_pull.sh` (downloads the live state to
+`nextcloud-state/`, git-ignored). To push what was taught elsewhere to the bot: edit `nextcloud/meta/progress-notes.md`, then
+`./nextcloud_upload.sh` (it **merges** `vocab.json` / `notes.json`, so live Leitner progress is never overwritten; `FORCE=1` overwrites).
+The seed contains the ~120 words studied in class (kappale 1 travel + word types, kappale 2 health / body / fillers).
 
 Teaching skills built into the prompt (`src/teacher_prompt.md`): retrieval first, spaced repetition,
 keyword mnemonics, chunks, word families, interleaving, shadowing, handwriting; real-life role-play
@@ -65,6 +73,9 @@ Nextcloud layout (`FinnishBot/`): `vocab.json`, `notes.json`, `lessons/`, `homew
 - Textbook content: the books are not in this repo, so the bot learns your chapters from your photos.
   Finnish produced by the model is proof-read by a second pass but can still contain mistakes; check against the book.
 - YKI structure/levels are described from general knowledge; confirm at yki.fi.
+- Study-page mode (new): the 8 page-mode checks were run with mocked n8n globals (photo + PNG-document media type, 5 MB guard, MISTAKES
+  extraction, `last-page.md` content, prompt with/without shared context) and the vocab merge was run on a local copy; the Telegram "get file"
+  node for documents, and the n8n IF expression for `document.mime_type`, were never run in a live n8n.
 - Facebook reel link: could not be opened (login wall + proxy); nothing from it was used.
 
 ## Cost & safety
