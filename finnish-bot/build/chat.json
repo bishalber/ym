@@ -73,7 +73,7 @@
      0
     ],
     "parameters": {
-     "resource": "chat",
+     "resource": "message",
      "operation": "sendChatAction",
      "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
      "action": "typing"

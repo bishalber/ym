@@ -145,7 +145,7 @@ def tg_send(w, name):
 
 def tg_typing(w, name="Typing"):
     return w.add(name, "n8n-nodes-base.telegram", 1.2, {
-        "resource": "chat", "operation": "sendChatAction", "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "resource": "message", "operation": "sendChatAction", "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
         "action": "typing"}, cred=CRED_TG)
 
 
