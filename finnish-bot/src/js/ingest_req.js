@@ -15,4 +15,4 @@ const request = {
     { type: 'text', text: 'Caption: ' + (msg.caption || '') }
   ] }]
 };
-return [{ json: { body: request } }];
+return [{ json: toReq(request) }];

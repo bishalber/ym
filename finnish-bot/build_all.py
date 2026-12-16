@@ -19,9 +19,11 @@ OWNER = os.environ.get("FI_OWNER_CHAT_ID", "REPLACE_OWNER_CHAT_ID")
 NC_BASE = os.environ.get("FI_NC_BASE", "https://YOUR-NEXTCLOUD/remote.php/dav/files/YOUR-USER/FinnishBot").rstrip("/")
 CRED_TG = {"telegramApi": {"id": os.environ.get("FI_CRED_TG", "REPLACE_TG"), "name": "BishuFinnish_bot"}}
 CRED_AN = {"anthropicApi": {"id": os.environ.get("FI_CRED_ANTHROPIC", "REPLACE_ANTHROPIC"), "name": "Anthropic account"}}
+LLM = os.environ.get("FI_LLM", "anthropic")  # "anthropic" (default) or "gemini"
+CRED_GM = {"googlePalmApi": {"id": os.environ.get("FI_CRED_GEMINI", "REPLACE_GEMINI"), "name": "Gemini"}}
 CRED_NC = {"httpBasicAuth": {"id": os.environ.get("FI_CRED_NC", "REPLACE_NEXTCLOUD"), "name": "Nextcloud FinnishBot"}}
 ANTHROPIC_VERSION = os.environ.get("FI_ANTHROPIC_VERSION", "2026-10-21")  # value from the Agent Foundry Playbook
-M_CHAT = os.environ.get("FI_MODEL_CHAT", "claude-opus-5-5")      # tutor + homework + lessons
+M_CHAT = os.environ.get("FI_MODEL_CHAT", "gemini-3.1-flash-lite" if os.environ.get("FI_LLM") == "gemini" else "claude-opus-5-5")      # tutor + homework + lessons
 M_FAST = os.environ.get("FI_MODEL_FAST", "claude-haiku-5-5")     # not used by default; for bulk jobs
 CARDS_URL = os.environ.get("FI_CARDS_URL", "")      # link to the flashcards page, sent in lessons / reviews and by /cards
 CARDS_TOKEN = os.environ.get("FI_CARDS_TOKEN", "REPLACE_CARDS_TOKEN")  # secret part of the live cards webhook path
@@ -31,7 +33,7 @@ PROMPT = (SRC / "teacher_prompt.md").read_text(encoding="utf-8").replace(
     "__FACTS__", (SRC / "facts.md").read_text(encoding="utf-8").strip()).replace(
     "__CARDS__", ("Bishu's interactive flashcards (all saved words, by deck): " + CARDS_URL + "\nSend this link when he types /cards or asks for cards, and once at the end of a lesson that added new words. Do not paste it more often.")
     if CARDS_URL else "(no flashcards link configured yet; if he asks for cards say the link is not set up)")
-COMMON = (JS / "common.js").read_text(encoding="utf-8")
+COMMON = "const LLM = " + json.dumps(LLM) + ";\n" + (JS / "common.js").read_text(encoding="utf-8")
 
 
 def js(name, common=True, **subs):
@@ -129,6 +131,12 @@ def nc_put(w, name, url, body, ctype="application/json; charset=utf-8"):
 
 
 def claude(w, name):
+    if LLM == "gemini":
+        return w.add(name, "n8n-nodes-base.httpRequest", 4.2, {
+            "method": "POST", "url": "={{ $json.url }}",
+            "authentication": "predefinedCredentialType", "nodeCredentialType": "googlePalmApi",
+            "sendBody": True, "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.body) }}",
+            "options": {"timeout": 180000}}, cred=CRED_GM)
     return w.add(name, "n8n-nodes-base.httpRequest", 4.2, {
         "method": "POST", "url": "https://api.anthropic.com/v1/messages",
         "authentication": "predefinedCredentialType", "nodeCredentialType": "anthropicApi",
@@ -261,8 +269,12 @@ def build_chat():
     w.add("Teacher", "@n8n/n8n-nodes-langchain.agent", 2.2, {
         "promptType": "define", "text": "={{ " + tm + ".text }}",
         "options": {"systemMessage": "={{ $('Build prompt').first().json.system }}", "maxIterations": 8}})
-    w.add("Claude", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, {
-        "model": {"__rl": True, "mode": "id", "value": M_CHAT}, "options": {"maxTokensToSample": 2500}}, cred=CRED_AN)
+    if LLM == "gemini":
+        w.add("Claude", "@n8n/n8n-nodes-langchain.lmChatGoogleGemini", 1, {
+            "modelName": "models/" + M_CHAT, "options": {"temperature": 0.5, "maxOutputTokens": 2500}}, cred=CRED_GM)
+    else:
+        w.add("Claude", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, {
+            "model": {"__rl": True, "mode": "id", "value": M_CHAT}, "options": {"maxTokensToSample": 2500}}, cred=CRED_AN)
     w.add("Memory", "@n8n/n8n-nodes-langchain.memoryBufferWindow", 1.3, {
         "sessionIdType": "customKey", "sessionKey": "={{ 'fi-' + " + tm + ".chat.id }}", "contextWindowLength": 20})
     w.link("Has text?", "Teacher", 0)

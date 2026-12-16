@@ -1,5 +1,5 @@
 const CARDS = __CARDS__;
-const read = (r) => JSON.parse(r.content.filter(c => c.type === 'text').map(c => c.text).join(''));
+const read = (r) => JSON.parse(normRes(r).content.filter(c => c.type === 'text').map(c => c.text).join(''));
 let L, checked = true;
 try { L = read($('Claude check').first().json); }
 catch (e) { checked = false; L = read($('Claude lesson').first().json); }

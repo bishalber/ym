@@ -1,4 +1,4 @@
-const res = $input.first().json;
+const res = normRes($input.first().json);
 if (res.error || !Array.isArray(res.content)) throw new Error('Claude error: ' + JSON.stringify(res.error || res).slice(0, 300));
 let text = res.content.filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
 const m = text.match(/\n?MISTAKES:\s*(.*)\s*$/i);

@@ -19,4 +19,4 @@ const request = {
     { type: 'text', text: msg.caption || 'Teach me this page.' }
   ] }]
 };
-return [{ json: { body: request } }];
+return [{ json: toReq(request) }];
