@@ -19,15 +19,21 @@ OWNER = os.environ.get("FI_OWNER_CHAT_ID", "REPLACE_OWNER_CHAT_ID")
 NC_BASE = os.environ.get("FI_NC_BASE", "https://YOUR-NEXTCLOUD/remote.php/dav/files/YOUR-USER/FinnishBot").rstrip("/")
 CRED_TG = {"telegramApi": {"id": os.environ.get("FI_CRED_TG", "REPLACE_TG"), "name": "BishuFinnish_bot"}}
 CRED_AN = {"anthropicApi": {"id": os.environ.get("FI_CRED_ANTHROPIC", "REPLACE_ANTHROPIC"), "name": "Anthropic account"}}
+LLM = os.environ.get("FI_LLM", "anthropic")  # "anthropic" (default) or "gemini"
+CRED_GM = {"googlePalmApi": {"id": os.environ.get("FI_CRED_GEMINI", "REPLACE_GEMINI"), "name": "Gemini"}}
 CRED_NC = {"httpBasicAuth": {"id": os.environ.get("FI_CRED_NC", "REPLACE_NEXTCLOUD"), "name": "Nextcloud FinnishBot"}}
 ANTHROPIC_VERSION = os.environ.get("FI_ANTHROPIC_VERSION", "2026-10-21")  # value from the Agent Foundry Playbook
-M_CHAT = os.environ.get("FI_MODEL_CHAT", "claude-opus-5-5")      # tutor + homework + lessons
+M_CHAT = os.environ.get("FI_MODEL_CHAT", "gemini-3.1-flash-lite" if os.environ.get("FI_LLM") == "gemini" else "claude-opus-5-5")      # tutor + homework + lessons
 M_FAST = os.environ.get("FI_MODEL_FAST", "claude-haiku-5-5")     # not used by default; for bulk jobs
+CARDS_URL = os.environ.get("FI_CARDS_URL", "")      # link to the flashcards page, sent in lessons / reviews and by /cards
+CARDS_TOKEN = os.environ.get("FI_CARDS_TOKEN", "REPLACE_CARDS_TOKEN")  # secret part of the live cards webhook path
 TZ = "Europe/Helsinki"
 
 PROMPT = (SRC / "teacher_prompt.md").read_text(encoding="utf-8").replace(
-    "__FACTS__", (SRC / "facts.md").read_text(encoding="utf-8").strip())
-COMMON = (JS / "common.js").read_text(encoding="utf-8")
+    "__FACTS__", (SRC / "facts.md").read_text(encoding="utf-8").strip()).replace(
+    "__CARDS__", ("Bishu's interactive flashcards (all saved words, by deck): " + CARDS_URL + "\nSend this link when he types /cards or asks for cards, and once at the end of a lesson that added new words. Do not paste it more often.")
+    if CARDS_URL else "(no flashcards link configured yet; if he asks for cards say the link is not set up)")
+COMMON = "const LLM = " + json.dumps(LLM) + ";\n" + (JS / "common.js").read_text(encoding="utf-8")
 
 
 def js(name, common=True, **subs):
@@ -125,6 +131,12 @@ def nc_put(w, name, url, body, ctype="application/json; charset=utf-8"):
 
 
 def claude(w, name):
+    if LLM == "gemini":
+        return w.add(name, "n8n-nodes-base.httpRequest", 4.2, {
+            "method": "POST", "url": "={{ $json.url }}",
+            "authentication": "predefinedCredentialType", "nodeCredentialType": "googlePalmApi",
+            "sendBody": True, "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.body) }}",
+            "options": {"timeout": 180000}}, cred=CRED_GM)
     return w.add(name, "n8n-nodes-base.httpRequest", 4.2, {
         "method": "POST", "url": "https://api.anthropic.com/v1/messages",
         "authentication": "predefinedCredentialType", "nodeCredentialType": "anthropicApi",
@@ -141,7 +153,7 @@ def tg_send(w, name):
 
 def tg_typing(w, name="Typing"):
     return w.add(name, "n8n-nodes-base.telegram", 1.2, {
-        "resource": "chat", "operation": "sendChatAction", "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "resource": "message", "operation": "sendChatAction", "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
         "action": "typing"}, cred=CRED_TG)
 
 
@@ -208,17 +220,18 @@ def build_chat():
         "conditions": [{"id": str(uuid.uuid5(uuid.NAMESPACE_URL, "owner")), "leftValue": "={{ String($json.message.chat.id) }}",
                         "rightValue": OWNER, "operator": {"type": "string", "operation": "equals"}}], "combinator": "and"}, "options": {}})
     tg_typing(w)
-    for n, p in [("Get notes", "notes.json"), ("Get vocab", "vocab.json")]:
+    for n, p in [("Get notes", "notes.json"), ("Get vocab", "vocab.json"),
+                 ("Get progress", "meta/progress-notes.md"), ("Get last page", "meta/last-page.md")]:
         nc_get(w, n, p)
     nc_get(w, "Get lesson", "=" + "{{ '" + NC_BASE + "/lessons/' + $now.setZone('" + TZ + "').toFormat('yyyy-LL-dd') + '.md' }}")
     nc_get(w, "Get review", "=" + "{{ '" + NC_BASE + "/lessons/' + $now.setZone('" + TZ + "').toFormat('yyyy-LL-dd') + '-review.md' }}")
     code(w, "Build prompt", js("chat_build.js", __PROMPT__=lit(PROMPT)))
     w.chain("Telegram Trigger", "Owner only")
     w.link("Owner only", "Typing", 0)
-    w.chain("Typing", "Get notes", "Get vocab", "Get lesson", "Get review", "Build prompt")
+    w.chain("Typing", "Get notes", "Get vocab", "Get progress", "Get last page", "Get lesson", "Get review", "Build prompt")
 
     tm = "$('Telegram Trigger').first().json.message"
-    if_bool(w, "Is photo?", "={{ !!" + tm + ".photo }}")
+    if_bool(w, "Is photo?", "={{ !!" + tm + ".photo || (!!" + tm + ".document && /^image\\//.test(" + tm + ".document.mime_type || '')) }}")
     if_bool(w, "Is vocab page?", "={{ /^\\s*(sanasto|vocab|vocabulary|كلمات|مفردات)/i.test(" + tm + ".caption || '') }}")
     if_bool(w, "Has text?", "={{ !!" + tm + ".text }}")
     w.link("Build prompt", "Is photo?")
@@ -226,7 +239,7 @@ def build_chat():
     # --- vocab-page ingest branch (photo with caption 'sanasto ...')
     w.link("Is photo?", "Is vocab page?", 0)
     getfile = lambda n: w.add(n, "n8n-nodes-base.telegram", 1.2, {
-        "resource": "file", "operation": "get", "download": True, "fileId": "={{ " + tm + ".photo.slice(-1)[0].file_id }}"}, cred=CRED_TG)
+        "resource": "file", "operation": "get", "download": True, "fileId": "={{ " + tm + ".photo ? " + tm + ".photo.slice(-1)[0].file_id : " + tm + ".document.file_id }}"}, cred=CRED_TG)
     getfile("Get page photo")
     code(w, "Ingest request", js("ingest_req.js", __MODEL__=lit(M_CHAT), __SCHEMA__=json.dumps(INGEST_SCHEMA)))
     claude(w, "Claude ingest")
@@ -238,25 +251,30 @@ def build_chat():
     tg_send(w, "Send (ingest)")
     w.chain("Put vocab", "Split (ingest)", "Send (ingest)")
 
-    # --- homework branch
-    getfile("Get homework photo")
-    code(w, "Homework request", js("hw_req.js", __MODEL__=lit(M_CHAT)))
-    claude(w, "Claude homework")
-    code(w, "HW extract", js("hw_extract.js"))
+    # --- study-page / homework branch (default for every photo without a 'sanasto' caption)
+    getfile("Get page photo (study)")
+    code(w, "Page request", js("page_req.js", __MODEL__=lit(M_CHAT)))
+    claude(w, "Claude page")
+    code(w, "Page extract", js("page_extract.js"))
     nc_put(w, "Put notes", f"{NC_BASE}/notes.json", "={{ $json.payload }}")
-    w.link("Is vocab page?", "Get homework photo", 1)
-    w.chain("Get homework photo", "Homework request", "Claude homework", "HW extract", "Put notes")
-    code(w, "Split (homework)", js("split.js", common=False, __TEXT__="$('HW extract').first().json.reply", __CHAT__=tm + ".chat.id"))
-    tg_send(w, "Send (homework)")
-    w.chain("Put notes", "Split (homework)", "Send (homework)")
+    nc_put(w, "Put last page", f"{NC_BASE}/meta/last-page.md", "={{ $('Page extract').first().json.lastPage }}", "text/markdown; charset=utf-8")
+    w.link("Is vocab page?", "Get page photo (study)", 1)
+    w.chain("Get page photo (study)", "Page request", "Claude page", "Page extract", "Put notes", "Put last page")
+    code(w, "Split (page)", js("split.js", common=False, __TEXT__="$('Page extract').first().json.reply", __CHAT__=tm + ".chat.id"))
+    tg_send(w, "Send (page)")
+    w.chain("Put last page", "Split (page)", "Send (page)")
 
     # --- text branch -> agent
     w.link("Is photo?", "Has text?", 1)
     w.add("Teacher", "@n8n/n8n-nodes-langchain.agent", 2.2, {
         "promptType": "define", "text": "={{ " + tm + ".text }}",
         "options": {"systemMessage": "={{ $('Build prompt').first().json.system }}", "maxIterations": 8}})
-    w.add("Claude", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, {
-        "model": {"__rl": True, "mode": "id", "value": M_CHAT}, "options": {"maxTokensToSample": 2500}}, cred=CRED_AN)
+    if LLM == "gemini":
+        w.add("Claude", "@n8n/n8n-nodes-langchain.lmChatGoogleGemini", 1, {
+            "modelName": "models/" + M_CHAT, "options": {"temperature": 0.5, "maxOutputTokens": 2500}}, cred=CRED_GM)
+    else:
+        w.add("Claude", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, {
+            "model": {"__rl": True, "mode": "id", "value": M_CHAT}, "options": {"maxTokensToSample": 2500}}, cred=CRED_AN)
     w.add("Memory", "@n8n/n8n-nodes-langchain.memoryBufferWindow", 1.3, {
         "sessionIdType": "customKey", "sessionKey": "={{ 'fi-' + " + tm + ".chat.id }}", "contextWindowLength": 20})
     w.link("Has text?", "Teacher", 0)
@@ -278,7 +296,7 @@ def build_chat():
     # --- unsupported message types (voice, sticker...)
     w.add("Unsupported", "n8n-nodes-base.telegram", 1.2, {
         "resource": "message", "operation": "sendMessage", "chatId": "={{ " + tm + ".chat.id }}",
-        "text": "أنا بقرا نص وصور بس دلوقتي. اكتب أو استخدم الإملاء الصوتي 🎤 (voice dictation) وابعت النص.",
+        "text": "أنا بقرا نص وصور بس دلوقتي (الصور العادية أو ملف صورة). اكتب أو استخدم الإملاء الصوتي 🎤 (voice dictation) وابعت النص.",
         "additionalFields": {"appendAttribution": False}}, cred=CRED_TG)
     w.link("Has text?", "Unsupported", 1)
     # layout: spread vertically so the canvas is readable
@@ -298,7 +316,7 @@ def build_daily():
     code(w, "Check request", js("lesson_check_req.js", __SCHEMA__=json.dumps(LESSON_SCHEMA), __MODEL__=lit(M_CHAT)))
     claude(w, "Claude check")
     w.nodes[-1]["onError"] = "continueRegularOutput"
-    code(w, "Finalize", js("lesson_final.js", __BASE__=lit(NC_BASE)))
+    code(w, "Finalize", js("lesson_final.js", __BASE__=lit(NC_BASE), __CARDS__=lit(CARDS_URL)))
     nc_put(w, "Put vocab", f"{NC_BASE}/vocab.json", "={{ $json.vocabPayload }}")
     nc_put(w, "Put lesson", "={{ $('Finalize').first().json.lessonUrl }}", "={{ $('Finalize').first().json.lessonMd }}", "text/markdown; charset=utf-8")
     code(w, "Split", js("split.js", common=False, __TEXT__="$('Finalize').first().json.msg", __CHAT__=lit(OWNER)))
@@ -310,7 +328,7 @@ def build_daily():
     r = WF("FIreview00000001", "Finnish - 30 Evening review (19:00)")
     r.add("Every day 19:00", "n8n-nodes-base.scheduleTrigger", 1.2, {"rule": {"interval": [{"field": "cronExpression", "expression": "0 19 * * *"}]}})
     nc_get(r, "Get vocab", "vocab.json")
-    code(r, "Build review", js("review_build.js", __BASE__=lit(NC_BASE)))
+    code(r, "Build review", js("review_build.js", __BASE__=lit(NC_BASE), __CARDS__=lit(CARDS_URL)))
     nc_put(r, "Put review", "={{ $('Build review').first().json.reviewUrl }}", "={{ $('Build review').first().json.reviewMd }}", "text/markdown; charset=utf-8")
     code(r, "Split", js("split.js", common=False, __TEXT__="$('Build review').first().json.msg", __CHAT__=lit(OWNER)))
     tg_send(r, "Send review")
@@ -318,20 +336,35 @@ def build_daily():
     r.dump("evening_review.json")
 
 
+# ------------------------------------------------------------------ live flashcards page (GET webhook -> vocab.json -> HTML)
+def build_cards_page():
+    w = WF("FIcards000000001", "Finnish - 40 Cards page (live)")
+    w.add("Cards page", "n8n-nodes-base.webhook", 2, {"httpMethod": "GET", "path": "fi-cards-" + CARDS_TOKEN, "responseMode": "responseNode", "options": {}},
+          webhookId=str(uuid.uuid5(uuid.NAMESPACE_URL, "FIcards-webhook")))
+    nc_get(w, "Get vocab", "vocab.json")
+    code(w, "Build page", js("cards_page.js", __TPL__=lit((SRC / "cards_tpl.html").read_text(encoding="utf-8"))))
+    w.add("Respond", "n8n-nodes-base.respondToWebhook", 1.1, {"respondWith": "text", "responseBody": "={{ $json.html }}", "options": {
+        "responseCode": 200, "responseHeaders": {"entries": [{"name": "Content-Type", "value": "text/html; charset=utf-8"}]}}})
+    w.chain("Cards page", "Get vocab", "Build page", "Respond")
+    w.dump("cards.json")
+
+
 # ------------------------------------------------------------------ nextcloud seed files
 def build_seed():
-    nums = [("yksi", "واحد", "one"), ("kaksi", "اتنين", "two"), ("kolme", "تلاتة", "three"), ("neljä", "أربعة", "four"),
-            ("viisi", "خمسة", "five"), ("kuusi", "ستة", "six"), ("seitsemän", "سبعة", "seven"), ("kahdeksan", "تمانية", "eight"),
-            ("yhdeksän", "تسعة", "nine"), ("kymmenen", "عشرة", "ten"), ("yksitoista", "احداشر", "eleven"), ("kaksitoista", "اتناشر", "twelve"),
-            ("kello", "الساعة", "clock, o'clock"), ("yli", "بعد (الساعة)", "past (minutes after the hour)"),
-            ("vaille", "قبل / ناقص", "to (minutes before the hour)"), ("puoli", "نص", "half")]
-    ex = {"kello": "Kello on kolme.", "yli": "Kello on viisi yli kolme.", "vaille": "Kello on viittä vaille neljä.", "puoli": "Kello on puoli neljä."}
-    words = {k: {"fi": k, "ar": ar, "en": en, "example": ex.get(k, ""), "mnemonic": "", "chapter": "time (lesson 2026-11-20)",
-                 "box": 1, "due": "2026-11-28", "added": "2026-11-27", "lapses": 0, "seen": 0} for k, ar, en in nums}
+    # every word studied with the teacher (src/words.json); deck label = chapter field, also used by the flashcards page
+    words = {}
+    for w in json.loads((SRC / "words.json").read_text(encoding="utf-8")):
+        time_deck = w["deck"] == "الساعة"
+        words[w["fi"].lower()] = {"fi": w["fi"], "ar": w["ar"], "en": w["en"], "example": w["ex"], "mnemonic": w["mn"], "chapter": w["deck"],
+                                  "box": 1, "due": "2026-11-28" if time_deck else "2026-12-12", "added": "2026-11-27" if time_deck else "2026-12-11",
+                                  "lapses": 0, "seen": 0}
     (NCDIR / "vocab.json").write_text(json.dumps({"words": words}, ensure_ascii=False, indent=1), encoding="utf-8")
     (NCDIR / "notes.json").write_text(json.dumps({"notes": [
-        {"date": "2026-11-27", "text": "Position: Suomen Mestari 1, kappale 3-4. Covered telling the time; his answer to 'kello on viisi' is still pending."},
-        {"date": "2026-11-27", "text": "Wants memorization techniques, real-life drills and YKI practice; Egyptian Arabic explanations; short answers; one question at a time."}]},
+        {"date": "2026-11-27", "text": "Wants memorization techniques, real-life drills and YKI practice; Egyptian Arabic explanations; short answers; one question at a time."},
+        {"date": "2026-12-11", "text": "Position: Suomen Mestari 1 kappale 1 done in class (Viikonloppureissu, Matkalla vocabulary, Harjoitus 1/2/4/7, word types as/äs/is and in); now starting kappale 2 (health: Pikkusanat, Fraasit, Ruumiinosat). See meta/progress-notes.md."},
+        {"date": "2026-12-11", "text": "Repeated mistake: matching the question word to the answer type (Milloin = time, Missä = place -ssa, Mihin = -an/-iin, Millä = -lla/vehicle, Mitä = partitive); spelling of Eilen, kuuntelin, kesti."},
+        {"date": "2026-12-11", "text": "Unanswered warm-ups: 'Olen huonee...' (huoneessa), 'Laiva lähtee Tallinna...' (Tallinnasta), Harjoitus 7 no. 3 (opas), Olen poissa töistä kuumeen vuoksi."},
+        {"date": "2026-12-11", "text": "Photos of textbook pages are how he studies; explain them like a class teacher (translate the task, vocabulary, rule, one question) and never give exercise answers before he tries."}]},
         ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote nextcloud/vocab.json, notes.json")
 
@@ -340,3 +373,4 @@ if __name__ == "__main__":
     build_seed()
     build_chat()
     build_daily()
+    build_cards_page()
