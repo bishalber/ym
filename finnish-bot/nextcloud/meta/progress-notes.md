@@ -12,3 +12,7 @@ Harjoitus 7 no. 3 (opas), Olen poissa töistä kuumeen vuoksi, 7:05 with yli, ti
 Next: kappale 2 sanasto (health, doctor), Ruumiinosat page, then a spaced review of kappale 1 words. A 2-hour review plan
 was prepared (grammar, questions, words) but postponed.
 Goals: vocabulary, sentences, real-life drills, YKI.
+
+
+## YKI plan (2026-12-18)
+Bishu adopted a study plan from a first-attempt YKI passer: Yle news without then with text, YKI topics (everyday life, work, education, health, environment), grammar with reasons, timed formal+informal writing, speaking with YKI Kohti and reading aloud, plus daily real-life Finnish. Bot prompt has a YKI STUDY PLAN section; /yki proposes the weekly rhythm.
