@@ -81,11 +81,22 @@ class Handler(BaseHTTPRequestHandler):
                 if self.command != "HEAD":
                     while chunk := resp.read(CHUNK):
                         self.wfile.write(chunk)
-            else:  # no length (e.g. multistatus XML): buffer, it is small
-                data = resp.read() if self.command != "HEAD" else b""
-                self.send_header("Content-Length", str(len(data)))
+            elif self.command == "HEAD":  # size unknown: send no length rather than a false 0
+                self.close_connection = True
                 self.end_headers()
-                self.wfile.write(data)
+            elif self.request_version == "HTTP/1.0":  # no chunked in 1.0: stream, then close
+                self.close_connection = True
+                self.end_headers()
+                while chunk := resp.read(CHUNK):
+                    self.wfile.write(chunk)
+            else:
+                # No length upstream (multistatus XML, or a file Nextcloud streams while decrypting):
+                # pass it on chunked, so a large file never sits in this container's 64 MB.
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+                while chunk := resp.read(CHUNK):
+                    self.wfile.write(b"%x\r\n%s\r\n" % (len(chunk), chunk))
+                self.wfile.write(b"0\r\n\r\n")
         finally:
             conn.close()
 

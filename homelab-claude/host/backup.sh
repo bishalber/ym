@@ -14,6 +14,11 @@
 set -euo pipefail
 set -a; source /etc/claude-backup.env; set +a
 
+# Alerts work whichever setup script ran first: with no token here, use the stack's runner token.
+if [[ -z "${NTFY_TOKEN:-}" && -r "${STACK_DIR:-}/.env" ]]; then
+  NTFY_TOKEN="$(grep -m1 '^NTFY_RUNNER_TOKEN=' "$STACK_DIR/.env" | cut -d= -f2- || true)"
+fi
+
 notify() {  # notify <title> <message> <priority> <tag>; never fails the backup itself
   [[ -n "${NTFY_URL:-}" ]] || return 0
   curl -fsS -m 10 -o /dev/null -H "Title: $1" -H "Priority: $3" -H "Tags: $4" \

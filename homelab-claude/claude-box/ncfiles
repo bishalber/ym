@@ -88,9 +88,13 @@ def main(argv):
         print(f"saved {dest} ({human(str(os.path.getsize(dest)))})")
     elif cmd == "cat" and args:
         head = req("HEAD", files_url(args[0]))
+        too_big = "ncfiles: file is over 1 MB; use `ncfiles get` and read only the part you need"
         if int(head.headers.get("Content-Length") or 0) > MAX_CAT:
-            sys.exit("ncfiles: file is over 1 MB; use `ncfiles get` and read only the part you need")
-        sys.stdout.write(req("GET", files_url(args[0])).read().decode("utf-8", "replace"))
+            sys.exit(too_big)
+        data = req("GET", files_url(args[0])).read(MAX_CAT + 1)  # size may be unknown: count it
+        if len(data) > MAX_CAT:
+            sys.exit(too_big)
+        sys.stdout.write(data.decode("utf-8", "replace"))
     else:
         sys.exit(__doc__.strip())
 

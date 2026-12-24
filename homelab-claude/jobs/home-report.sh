@@ -8,7 +8,7 @@ if [[ -z "${HA_URL:-}" || -z "${HA_TOKEN:-}" ]]; then
   exit 3
 fi
 
-cd /workspace/home 2>/dev/null || cd /workspace
+cd /workspace/home 2>/dev/null || cd /workspace || exit 1
 MCP=home ALLOW="mcp__homeassistant__GetLiveContext" TURNS=4 \
   MODEL="${MODEL:-haiku}" run_claude \
 "استخدم GetLiveContext واكتبلي تقرير قصير عن البيت بالعامية المصرية:

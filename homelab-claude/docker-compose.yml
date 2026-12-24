@@ -166,6 +166,8 @@ services:
     container_name: claude-n8n
     profiles: ["n8n"]
     restart: unless-stopped
+    mem_limit: ${N8N_MEM_LIMIT:-768m}
+    memswap_limit: ${N8N_MEM_LIMIT:-768m}
     logging: *logging
     user: "${PUID:-1000}:${PGID:-1000}"
     environment:
