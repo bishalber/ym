@@ -2,6 +2,7 @@
   "permissions": {
     "allow": [
       "mcp__Remote_Desktop_Commander",
+      "mcp__plugin_desktop-commander_desktop-commander",
       "Bash(ssh bish)",
       "Bash(ssh bish *)"
     ]
