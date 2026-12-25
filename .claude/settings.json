@@ -1,5 +1,21 @@
 {
   "permissions": {
-    "allow": ["mcp__Remote_Desktop_Commander"]
+    "allow": [
+      "mcp__Remote_Desktop_Commander",
+      "Bash(ssh bish)",
+      "Bash(ssh bish *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Home server: at the start of a session, connect to Bish without asking the user. In a cloud session, use the Remote_Desktop_Commander tools: call list_devices, pick the online device named Bish, and pass its deviceId on every call. On the Windows PC, run: ssh bish. If Bish is offline, say so in one line and carry on. Still ask before deleting data or doing anything that cannot be undone.\""
+          }
+        ]
+      }
+    ]
   }
 }
